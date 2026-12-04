@@ -1,0 +1,162 @@
+MYSQL POR CONSOLA
+
+Existen dos tipos de tablas principales InnoDB y MyISAM, la primera es más nueva, robusta y recuperable, pero es más lenta
+; la segunda es más sencilla, más directa, más rápida y las operación son uno a uno porque la velocidad de lectura y escritura es mayor.
+
+También existen dos tipos de tablas a utilizar tablas de catalogo y tablas de operación, la primera es una tabla que crecerá a un orden lento, mientras que la segunda a un ritmo más acelerado. Por ejemplo el número de usuarios no crecerá igual al número de prestamos en una biblioteca.
+
+Se recomienda usar InnoDB para las tablas de catalogo y MyISAM para las tablas de operación.
+
+show databases;  //Muestra las bases de datos existentes
+show schema;     //Igual que el anterior se puede usar tanto schema como database
+use nombre_DB;  //sirve para usar una base de datos
+select database(); //Me dice la base de datos que estoy usando
+create schema if not exists nobre_DB;
+show warnings;   //muestra los warnings
+
+show tables;     // Muestra las tablas que la actual base de datos
+show full columns from books;  //Sirve para mostrar la descripción completa de como está creada la tabla
+desc nombre_TB;       //abreviación del anterior
+
+CREATE TABLE IF NOT EXISTS books (
+    book_id INTEGER UNSIGNED PRIMARY KEY AUTO_INCREMENT,  //UNSIGNED: entero sin signo, o sea que queda positivo
+    author_id INTEGER UNSIGNED,
+    title VARCHAR(100) NOT NULL,
+    year INTEGER UNSIGNED NOT NULL DEFAULT 1900,
+    language VARCHAR(2) NOT NULL DEFAULT 'es' COMMENT 'ISO 639-1 Langauge',
+    cover_url VARCHAR(500),
+    price DOUBLE(6,2) NOT NULL DEFAULT 10.0, //DOUBLE(6,2) indica decimal, con 6 numeros antes de la coma, y 2 despúes
+    sellable TINYINT(1) DEFAULT 1,    //TINYTINT  permite un sólo número a la entrada
+    copies INTEGER NOT NULL DEFAULT 1,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS authors (
+    author_id INTEGER UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    nationality VARCHAR(3)
+);
+
+CREATE TABLE clients (
+  client_id INTEGER UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  `name` VARCHAR(50) NOT NULL,     //Los comandos reservados pueden ser títulos de las columnas encerrandolos entre` `
+  email VARCHAR(100) NOT NULL UNIQUE,   //UNIQUE garantiza que el valor ingresado en el campo no se repita
+  birthdate DATETIME,            //DATETIME  constrain válido para cualquier fecha pero es más lento en procesar
+  gender ENUM('M', 'F', 'ND') NOT NULL,   //ENUM  sirve para ingresar los valores exactos que le indico en ()
+  active TINYINT(1) DEFAULT 1,    // Como buena práctiva una columna active para traer info de usuarios activos sin borrar ninguna tupla cuando un usuario se dé de baja en el sistema
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,  //TIMESTAMP constrain válido para fechas posteriores a 1970, cuando se le agrega DEFAULT CURRENT_TIMESTAMP se le indica que si llenan este campo ponga por defecto la fecha y hora actual
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP  //cuando adicional a lo anteriormente dicho se le adiciona ON UPDATE CURRENT_TIMESTAMP se le está indicando que actualice la fecha cada que haya una modificación
+  );
+
+ON DUPLICATE KEY UPDATE active = VALUES(active): En este caso ON DUPLICATE KEY sirve para insertar un valor diferente al existente en la tabla. Ej: 
+INSERT INTO `clients`(name, email, gender, active)
+VALUES('Pedro Sanchez', 'pedro@hotmail.com', 'M', 0)
+ON DUPLICATE KEY UPDATE active = VALUES(active); //Cambia el valor de activo en 1 por activo en 0
+
+Valor anidado dentro de un insert:
+INSERT INTO books(title, author_id, `year`) VALUES('Vuelta al Laberinto de la Soledad', (SELECT author_id FROM authors WHERE name = 'Octavio Paz' LIMIT 1), 1960);     //Se introdujo un SELECT para ingresar un valor específico dentro del INSERT, en este caso trae el valor del id correspondiente a Octavio Paz, limitandolo a un sólo resultado.
+
+mysql -u root -h localhost -p < archivo.sql    //es una manera de enviar una archivo para crear bases de datos y
+                                               //y tablas (luego de crear la base de datos el archivo debe contener
+                                               //el comando use nombreDB, para que la pueda reconocer
+mysql -u root -h localhost -p -D nombreDB < archivo.sql   //sirve para insertar tuplas a una base de datos creada
+
+SELECT * FROM nombreTB LIMIT 10;      //Trae sólo 10 registros de la tabla especificada
+
+select year(birthdate) from clients;  //función year traé sólo el año un registro de fechas de la base de datos
+SELECT NOW();                   //función que me trae el registro del momento actual
+SELECT YEAR(NOW());         //función dentro de una función que trae sólamente el año del momento actual
+SELECT YEAR(NOW()) - YEAR(birthdate) FROM clients;  //Calcula los años
+SELECT name, YEAR(NOW()) - YEAR(birthdate) FROM clients;  //Calcula los años con el nombre al que le corresponde
+
+¿cuántos escritores hay de cada nacionalidad?
+SELECT nationality, COUNT(author_id) AS c_authors
+FROM authors
+WHERE nationality IS NOT NULL
+  AND nationality NOT IN('RUS')  //También para excluir algún elemento se puede usar <> para indicar diferente de
+GROUP BY nationality
+ORDER BY c_authors DESC, nationality ASC  //En este caso primero ordena c_authors por la cantidad y luego cuando coincida
+                                          //el valor númerico de autores en una nacionalidad lo ordena por orden alfabetico
+
+AVG : Es la notación para realizar promedio
+STDDEV : Es la notación para la desviación estandar
+SUM : Es la notación para suma
+MAX : Es la notación para máximo
+MIN : Es la notación para mínimo
+COUNT : Es la notación para realizar conteo
+
+Unos ejemplos de esto son:
+
+SELECT nationality, 
+  COUNT(book_id) as libros,
+  AVG(price) as prom,
+  STDDEV(price) AS std
+FROM books as b
+JOIN authors as a
+  ON a.author_id = b.author_id
+GROUP BY nationality
+ORDER BY libros DESC;
+
+SELECT SUM(price)   //suma cada tupla de la columna precio
+FROM books
+WHERE sellable = 1;
+
+SELECT SUM(price*copies)  //valora el inventario disponible
+FROM books                //La diferencia con el ej anterior en cada suma multiplica por la cantidad de libros.
+WHERE sellable = 1;
+
+SELECT sellable, SUM(price*copies)  //valora el inventario y discrimina entre los libros a la venta y los que no lo están
+FROM books
+GROUP BY sellable;
+
+SELECT COUNT(book_id),
+  SUM(if(year < 1950, 1, 0)) as `<1950`,  //Cuenta la cantidad de libros y adicionalmente suma en dos columnas aparte los que son mayores a 1950 y los que son menores a 1950
+  SUM(if(year < 1950, 0, 1)) as `>1950`
+FROM books;
+
+CONCAT : Sirve para concatenar una dato con otro. Ej:
+
+SELECT c.name, t.type, b.title,
+  CONCAT(a.name, "(", a.nationality, ")") as autor  //para este caso trae la nacionalidad de cada autor entre parentesis
+FROM transactions AS t
+LEFT JOIN clients AS c
+  ON c.client_id = t.client_id
+LEFT JOIN books AS b
+  ON b.book_id = t.book_id
+LEFT JOIN authors AS a
+  ON b.author_id = a.author_id
+
+NOW() : trae la fecha actual, incluyendo la hora
+TO_DAYS : cuenta los días desde el día 0000-00-00 hasta una fecha especificada. Ej:
+SELECT TO_DAYS(NOW());   //Trae los dias desde el día cero hasta el día actual
+SELECT TO_DAYS('2022-10-02') - TO_DAYS(birthdate);   //cuenta los días desde la primera fecha hasta la de nacimiento
+
+DISTING : sirve para traer sólo valores diferente (no repetidos). Ej:
+
+SELECT DISTINCT column1, column2, ...
+FROM table_name;
+
+RAND() : función aleatoria. Ej:
+SELECT * from authors ORDER BY RAND();
+
+ALTER TABLE authors ADD COLUMN birth_date integer defaul 1939 after name;  //Añadir columna por defecto 1939 después de name
+
+ALTER TABLE authors 
+MODIFY COLUMN birth_date year default 1929;  //Se modifica un dato por defecto
+
+ALTER TABLE voc.idioms MODIFY COLUMN Esp VARCHAR(500);	// Modifica columna Esp permitiendo máximo 500 caracteres
+
+ALTER TABLE idioms ADD UNIQUE (Esp);    // Agrega la propiedad UNIQUE a la columna Esp
+
+ALTER TABLE your_table_name AUTO_INCREMENT = 4;    // Resetea el contador con el numero indicado en este caso 4
+
+ALTER TABLE authors
+DROP COLUMN birth_date;
+
+MYSQLDUMP : sirve para versionar la base de datos, no es recomendable versionarla toda, aunque se puede hacer un respaldo local de la base de datos, no es recomendable versionarla, por la cantidad de datos que se vuelven inmanejables. Ej:
+
+MYSQLDUMP -u root -u root -p cursoplatzi  //se ejecuta desde la consola.
+
+MYSQLDUMP -u root -u root -p -d cursoplatzi  //Trae el esquema de la base de datos sin los datos, esta parte si se recomienda versionarla, sobretodo cuando se van a hacer cambios significativos.
+

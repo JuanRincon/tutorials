@@ -1,0 +1,535 @@
+Entidades: Son objetos que existen en la vida real
+
+Entidades fuertes: no dependen de nadie más 
+
+Entidades débiles: dependen de otras entidades para poder existir, existen dos tipos, graficamente se puede distinguir de las entidades fuertes por un doble ovalo
+  -Entidades débiles por identidad: Contienen la misma identidad de la entidad fuerte a la que están ligadas
+  -Entidades débiles por existencia: Aunque tienen un diferente id al de la entidad fuerte sigue ligada a esta
+
+Atributos: Son elementos que contienen las entidades, de alguna forma las describen o hacen parte de 
+la naturaleza de la entidad, sin estos la entidad no podría definirse como tal
+
+Relaciones: Es el tipo de conexión une una entidad con otra
+
+DDL: Lenguaje de Definición de Datos: Permite crear y modificar la estructura de una  base de datos.
+Sentencias de DDL (Data Definition Language)
+  -Create: Utilizado para crear nuevas tablas, campos e índices.
+
+	Para crear una nueva base de datos:
+
+	CREATE SCHEMA `nombre_DB`;
+     __________________________________________
+
+	Para crear una nueva tabla:
+
+	CREATE TABLE `nombre_DB`.`nombre_TB` (
+	`nombre_campo1` INT NOT NULL,
+	`nombre_campo2` VARCHAR(60) NULL,
+	PRIMARY KEY(`nombre_campo1`));
+
+        --Ejemplos tablas independientes
+        CREATE TABLE `usuarios` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `login` varchar(30) NOT NULL,
+          `password` varchar(32) NOT NULL,
+          `nickname` varchar(40) NOT NULL,
+          `email` varchar(40) NOT NULL,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `email_UNIQUE` (`email`)
+        ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+
+        CREATE TABLE `categorias` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `nombre_categoria` varchar(30) NOT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+
+        CREATE TABLE `etiquetas` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `nombre_etiqueta` varchar(30) NOT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8;
+	
+        --Ejemplos tablas dependientes
+        CREATE TABLE `posts` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `titulo` varchar(130) NOT NULL,
+          `fecha_publicacion` timestamp NULL DEFAULT NULL,
+          `contenido` text NOT NULL,
+          `estatus` char(8) DEFAULT 'activo',
+          `usuario_id` int(11) DEFAULT NULL,
+          `categoria_id` int(11) DEFAULT NULL,
+          PRIMARY KEY (`id`),
+          KEY `posts_usuarios_idx` (`usuario_id`),
+          KEY `posts_categorias_idx` (`categoria_id`),
+          CONSTRAINT `posts_categorias` FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+          CONSTRAINT `posts_usuarios` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE CASCADE
+        ) ENGINE=InnoDB AUTO_INCREMENT=65 DEFAULT CHARSET=utf8;
+
+        CREATE TABLE `comentarios` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `cuerpo_comentario` text NOT NULL,
+          `usuario_id` int(11) NOT NULL,
+          `post_id` int(11) NOT NULL,
+          PRIMARY KEY (`id`),
+          KEY `comentarios_usuario_idx` (`usuario_id`),
+          KEY `comentarios_post_idx` (`post_id`),
+          CONSTRAINT `comentarios_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+          CONSTRAINT `comentarios_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+        --Ejemplo tablas transitivas
+        CREATE TABLE `posts_etiquetas` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `post_id` int(11) NOT NULL,
+          `etiqueta_id` int(11) NOT NULL,
+          PRIMARY KEY (`id`),
+          KEY `postsetiquetas_post_idx` (`post_id`),
+          KEY `postsetiquetas_etiquetas_idx` (`etiqueta_id`),
+          CONSTRAINT `postsetiquetas_etiquetas` FOREIGN KEY (`etiqueta_id`) REFERENCES `etiquetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+          CONSTRAINT `postsetiquetas_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+        ) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8;
+
+        ___________________________________
+
+        Para crear una nueva vista:
+
+        --Ejemplo para crear una nueva vista
+        CREATE VIEW v_brasil_customers AS
+            SELECT customer_name, contact_name
+            FROM customers
+            WHERE country = "Brasil";
+
+
+  -Alter: Utilizado para modificar las tablas atragando campos o cambiando la definición de los campos
+
+	Para cambiar el contenido de una tabla:
+
+	ALTER TABLE `nombre_DB`.`nombre_TB` (
+	ADD COLUMN `nombre_campo` DATETIME NULL AFTER `city`;
+
+        --Ejemplos
+        ALTER TABLE people
+        ADD date_of_birth date;
+
+        ALTER TABLE people
+        ALTER COLUMN date_of_birth year;
+
+        ALTER TABLE people
+        DROP COLUMN date_of_birth;
+
+
+  -Drop: Empleado para eliminar tablas e índices.
+
+	para borrar una base de datos:
+        
+	DROP DATABASE nombre_DB;
+     __________________________________________
+
+	para borrar una tabla:
+
+	DROP TABLE nombre_TB;
+     __________________________________________
+
+	Para borrar el contenido de una tabla:
+
+	DROP COLUMN `nombre_columna`;
+
+  -Truncate: Empleado para eliminar todos los registros de una tabla.
+  -Comment: Utilizado para agregar comentarios al diccionario de datos.
+  -Rename: Tal como su nombre lo indica es utilizado par renombrar objetos
+
+DML significa Data Manipulatión Language o Lenguaje de Manipulación de Datos: Este lenguaje permite realizar diferentes acciones a los 
+datos que se encuentran en una base de datos.
+Permite recuperar, almacenar, modificar, eliminar, insertar y actualizar datos de una base de datos.
+Elementos del DML(Data Manipulation Language)
+
+  -Select: Utilizado para consultar registros de la base de datos que satisfagan un criterio determinado.
+
+        SELECT valor_campo1, valor_campo2
+        FROM nombre_TB;
+
+        SELECT fist name, last name
+        FROM people;
+
+        SELECT	count(*)
+        FROM posts;
+
+        SELECT	count(*) numero_posts
+        FROM posts;
+
+        -- Ejemplos select
+        SELECT	*
+        FROM posts;
+
+        SELECT	titulo, fecha_publicacion, estatus
+        FROM posts;
+
+        SELECT	titulo AS encabezado, fecha_publicacion AS publicado, estatus AS estado
+        FROM posts;
+
+        -- SELECT posts.titulo, categorias.nombre_categoria;
+        SELECT	count(*)
+        FROM posts;
+
+        SELECT	count(*) numero_posts
+        FROM posts;
+
+  -Insert: Utilizado para cargar de datos en la base de datos en una única operación.
+        
+        INSERT INTO nombre_TB (campo1, campo2, ... , campoN)
+
+        VALUES ('valor_campo1','valor_campo2', ... , 'valor_campoN');
+	
+  -Update: Utilizado para modificar los valores de los campos y registros especificados.
+        
+        UPDATE nombre_TB
+        SET campo1_TB = 'valor_tupla1', tupla2_TB = 'valor_tupla2' 
+        WHERE dato_id = valor_correspondiente; 
+
+        UPDATE people 
+        SET last name = 'Chávez', city= 'Mérida' 
+        WHERE person_id = 1; 
+
+  -Delete: Utilizado para eliminar registros de una tabla de una base de datos.  
+        Para borrar todo el contennido de una tabla:
+        
+        DELETE FROM nombre_TB
+
+        Para borrar algo específico:
+
+        DELETE FROM nombre_TB
+        WHERE dato_id = valor_correspondiente;
+        
+        DELETE FROM people
+        WHERE person id = 1;
+
+DCL: Lenguaje de Control de Datos: Permite crear roles, permisos e integridad referencial, así como el control al acceso a la base de datos
+Elementos del DCL (Data Control Language)
+  -Grant: Usado para otorgar privilegios de acceso de usuario a la base de datos.
+  _Revoke: Utilizado para retirar privilegios de acceso otorgados con el comando GRANT
+
+TCL: Lenguaje de Control Transaccional: Permite administrar diferentes transacciones que ocurren dentro de una base de datos.
+Elementos del TCL (Transactional Control Language)
+  -Commit: Empleado prar guardar el trabajo hecho.
+  -Rollback: Utilizado para deshacer la modificación que hice desde el último COMMIT.
+
+RDBMS: Relational Database Management System
+
+      _______________________________________
+
+
+Query: Es la forma en que estructuramos las preguntas para las bases de datos para que
+retornen una información específica.
+
+Estructura básica de un Query
+
+SELECT city, count ( * ) AS total //Este Query selecciona los campos city y count
+FROM people                       //Los toma de la tabla people
+WHERE active = true               //Filtra los valores negativos dejando sólo los positivos
+GROUP BY City                     //Agrupa los resultados por ciudad
+ORDER BY total DESC               //Oredena del campo total en orden descendente
+HAVING total >= 2;                //Recupera los valores mayores o iguales a 2
+
+      ____________________________________________
+
+-- FROM
+
+SELECT	*
+FROM posts;
+    
+SELECT	*
+FROM	usuarios 
+LEFT JOIN posts on usuarios.id = posts.usuario_id;
+    
+SELECT	*
+FROM usuarios 
+LEFT JOIN posts on usuarios.id = posts.usuario_id
+WHERE posts.usuario_id IS NULL;
+
+SELECT	*
+FROM usuarios 
+RIGHT JOIN posts on usuarios.id = posts.usuario_id;
+    
+SELECT	*
+FROM	usuarios 
+RIGHT JOIN posts on usuarios.id = posts.usuario_id
+WHERE	posts.usuario_id IS NULL;
+
+SELECT	*
+FROM	usuarios 
+INNER JOIN posts on usuarios.id = posts.usuario_id;
+    
+SELECT	*
+FROM	usuarios 
+JOIN posts on usuarios.id = posts.usuario_id;  //JOIN sólo es igual que INNER JOIN que es el join más común
+    
+SELECT	*
+FROM	usuarios 
+LEFT JOIN posts ON usuarios.id = posts.usuario_id
+UNION 
+SELECT	*
+FROM	usuarios 
+RIGHT JOIN posts ON usuarios.id = posts.usuario_id;
+    
+SELECT	*
+FROM	usuarios 
+LEFT JOIN posts on usuarios.id = posts.usuario_id
+WHERE	posts.usuario_id IS NULL
+UNION
+SELECT	*
+FROM	usuarios 
+RIGHT JOIN posts on usuarios.id = posts.usuario_id
+WHERE	posts.usuario_id IS NULL;
+
+      _______________________________________
+
+--LIKE '%  %'
+
+SELECT *
+FROM post                      
+WHERE titulo LIKE '%quedó%';      //Qué contenga la palabra quedó en algún lugar del texto
+
+SELECT *
+FROM post
+WHERE titulo LIKE '%quedó';       //Qué contenga la palabra quedó al final del texto
+
+SELECT *
+FROM post
+WHERE titulo LIKE 'quedó%';       //Qué contenga la palabra quedó al inicio del texto
+
+      ______________________________________
+
+-- GROUP BY
+
+SELECT estatus, COUNT(*) AS post_number
+FROM posts
+GROUP BY estatus;
+
+SELECT YEAR(fecha_publicacion) AS post_year, COUNT(*) AS post_number
+FROM posts
+GROUP BY post_year;
+
+SELECT MONTHNAME(fecha_publicacion) AS post_month, COUNT(*) AS post_number
+FROM posts
+GROUP BY post_month;
+
+SELECT estatus, MONTHNAME(fecha_publicacion) AS post_date, COUNT(*) AS post_number
+FROM posts
+GROUP BY estatus, post_date;
+
+SELECT nickname, COUNT(*) AS 'Nombres que se repinten'
+FROM posts
+LEFT JOIN usuarios ON usuarios.id = posts.usuario_id
+GROUP BY nickname;
+
+        _______________________________________
+
+--WHERE
+
+SELECT *
+FROM posts
+WHERE fecha_publicacion < '2023-01-01'; 
+
+SELECT *
+FROM posts
+WHERE fecha_publicacion BETWEEN '2023-01-01' AND '2025-12-31';
+
+SELECT *
+FROM posts
+WHERE YEAR(fecha_publicacion) BETWEEN '2023' AND '2024';
+
+SELECT *
+FROM posts
+WHERE MONTH(fecha_publicacion) = 4;
+
+SELECT *
+FROM posts
+WHERE id BETWEEN 50 AND 60;
+
+        ________________________________________
+
+--IS NULL
+
+SELECT *
+FROM posts
+WHERE usuario_id IS NULL;
+
+SELECT *
+FROM posts
+WHERE usuario_id IS NOT NULL;
+
+SELECT •
+FROM posts
+WHERE usuario_id IS NOT NULL
+  AND estatus = 'activo'
+  AND id<50
+  AND catbgoria_id = 2;
+
+          _______________________________________
+
+-- ORDER BY
+SELECT	*
+FROM posts
+ORDER BY fecha_publicacion ASC;
+
+SELECT	*
+FROM posts
+ORDER BY fecha_publicacion DESC;
+
+SELECT	*
+FROM posts
+ORDER BY titulo ASC;
+
+SELECT	*
+FROM posts
+ORDER BY titulo DESC;
+
+SELECT	*
+FROM posts
+ORDER BY usuario_id ASC
+LIMIT 5;
+
+SELECT	MONTHNAME(fecha_publicacion) AS post_month, estatus, COUNT(*) AS post_quantity
+FROM posts
+GROUP BY estatus, post_month
+ORDER BY post_month;
+
+SELECT compannia 
+FROM tblusuarios 
+GROUP BY compannia              //En este caso primero agrupo para tener sólo una compañia, y luego las
+ORDER BY RAND(compannia);       //ordeno de manera aleatoria, ya que el group no permite llamar la función rand()
+        __________________________________________
+
+
+-- HAVING
+SELECT	MONTHNAME(fecha_publicacion) AS post_month, estatus, COUNT(*) AS post_quantity
+FROM		posts
+WHERE post_quantity > 1       //El havin nos reemplaza en casos específicos como este el where
+GROUP BY estatus, post_month  //qué acá no puede ser ejecutado, porque el contenido todavía no 
+ORDER BY post_month;          //exite, y el orden de ejecución del where no se lo permite
+
+SELECT	MONTHNAME(fecha_publicacion) AS post_month, estatus, COUNT(*) AS post_quantity
+FROM		posts
+GROUP BY estatus, post_month
+HAVING post_quantity > 1     //En este caso podemos ver como se puede ejecutar esta 
+ORDER BY post_month;         //estructura con el having en la que su orden de ejecución es especial para estos casos
+
+        ___________________________________________
+
+-- NESTED
+
+SELECT new_table_projection.date, COUNT(*) AS posts_count
+FROM (
+    SELECT DATE(MIN(fecha_publicacion)) AS date, YEAR(fecha_publicacion) AS post_year
+    FROM posts
+    GROUP BY post_year
+) AS new_table_projection
+GROUP BY new_table_projection.date
+ORDER BY new_table_projection.date;
+
+SELECT *
+FROM posts
+WHERE fecha_publicacion = (
+	SELECT MAX(fecha_publicacion)
+	FROM posts
+);
+
+SELECT MAX(fecha_publicacion)
+FROM posts;
+
+        ____________________________________________
+
+
+PREGUNTAS SQL
+
+-- Lo que quieres mostrar = SELECT
+-- De donde voy a tomar los datos = FROM
+-- Los filtros de los datos que quieres mostrar = WHERE
+-- Los rubros por los que me interesa agrupar mi información = GROUP BY
+-- El orden en que quiero presentar mi información ORDER BY
+-- Los filtros que quiero que mis datos agrupados tengan HAVING
+
+-- ¿Cuántos tags tienen cada post?
+SELECT  posts.titulo, COUNT(*) AS num_etiquetas
+FROM    posts
+    INNER JOIN posts_etiquetas ON posts.id = posts_etiquetas.post_id
+    INNER JOIN etiquetas ON etiquetas.id = posts_etiquetas.etiqueta_id
+GROUP BY posts.id;
+
+-- ¿Cuál es el tag que mas se repite?
+SELECT  etiquetas.nombre_etiqueta, COUNT(*) AS ocurrencias
+FROM etiquetas
+    INNER JOIN posts_etiquetas ON etiquetas.id = posts_etiquetas.etiqueta_id
+GROUP BY etiquetas.id
+ORDER BY ocurrencias DESC;
+
+-- Los tags que tiene un post separados por comas
+SELECT  posts.titulo, GROUP_CONCAT(nombre_etiqueta)
+FROM    posts
+    INNER JOIN posts_etiquetas ON posts.id = posts_etiquetas.post_id
+    INNER JOIN etiquetas ON etiquetas.id = posts_etiquetas.etiqueta_id
+GROUP BY posts.id;
+
+-- ¿Que etiqueta no tiene ningun post asociado?
+SELECT	*
+FROM	etiquetas
+	LEFT JOIN posts_etiquetas on etiquetas.id = posts_etiquetas.etiqueta_id
+WHERE	posts_etiquetas.etiqueta_id IS NULL;
+
+-- Las categorías ordenadas por numero de posts
+SELECT c.nombre_categoria, COUNT(*) AS cant_posts
+FROM    categorias AS c
+    INNER JOIN posts AS p on c.id = p.categoria_id
+GROUP BY c.id
+ORDER BY cant_posts DESC;
+
+-- ¿Cuál es la categoría que tiene mas posts?
+SELECT c.nombre_categoria, COUNT(*) AS cant_posts
+FROM    categorias AS c
+    INNER JOIN posts AS p on c.id = p.categoria_id
+GROUP BY c.id
+ORDER BY cant_posts DESC
+LIMIT 1;
+
+-- ¿Que usuario ha contribuido con mas post?
+SELECT u.nickname, COUNT(*) AS cant_posts
+FROM    usuarios AS u
+    INNER JOIN posts AS p on u.id = p.usuario_id
+GROUP BY u.id
+ORDER BY cant_posts DESC
+LIMIT 1;
+
+-- ¿De que categorías escribe cada usuario?
+SELECT u.nickname, COUNT(*) AS cant_posts,  GROUP_CONCAT(nombre_categoria)
+FROM    usuarios AS u
+    INNER JOIN posts AS p ON u.id = p.usuario_id
+    INNER JOIN categorias AS c ON c.id = p.categoria_id
+GROUP BY u.id;
+
+-- ¿Que usuario no tiene ningun post asociado?
+SELECT	*
+FROM	usuarios
+	LEFT JOIN posts on usuarios.id = posts.usuario_id
+WHERE	posts.usuario_id IS NULL
+
+
+
+      ________________________________________________
+
+
+
+Tipos de bases de datos no relacionales:
+
+
+Clave - valor: Son ideales para almacenar y extraer datos con una clave única. Manejan los diccionarios de manera excepcional. Ejemplos: DynamoDB, Cassandra.
+
+Basadas en documentos: Son una implementación de clave valor que varía en la forma semiestructurada en que se trata la información. Ideal para almacenar datos JSON y XML. Ejemplos: MongoDB, Firestore.
+
+Basadas en grafos: Basadas en teoría de grafos, sirven para entidades que se encuentran interconectadas por múltiples relaciones. Ideales para almacenar relaciones complejas. Ejemplos: neo4j, TITAN.
+
+En memoria: Pueden ser de estructura variada, pero su ventaja radica en la velocidad, ya que al vivir en memoria la extracción de datos es casi inmediata. Ejemplos: Memcached, Redis.
+
+Optimizadas para búsquedas: Pueden ser de diversas estructuras, su ventaja radica en que se pueden hacer queries y búsquedas complejas de manera sencilla. Ejemplos: BigQuery, Elasticsearch.
+
+
