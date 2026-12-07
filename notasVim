@@ -1,1 +1,268 @@
-/mnt/d/DiscoExtraible/Estudio/vim.txt
+Normal mode is when you press Esc key
+
+In normal mode press
+
+dw So you can delete a next word
+de will delete from the cursor to the end of the word
+d$ you can delete until final line
+dd to delete a whole line
+x delete the character when is the cursor
+i is to inster a word
+I go to insert at the start line
+A go to insert at the final line.
+a to append text after the cursor
+:w is for save
+:q is for quit
+:! is for force a order, for example
+  rewrite, or getout without safe.
+  If you go to save in other file, write
+  :w (rute)
+h,j,k,l keys for move in the screem 
+w until the star the next word
+e to the end of the current word
+$ to the end of the line
+nw move n positions to word
+ne move n positions to end of word
+dnw delete n positios to word
+dne delete n positios o end of word
+0 to move to the start of the line
+u to undo the last comand
+U to fix a whole line
+Ctrl-r to redo
+p to put previously deleted text after the cursor
+v  to select a text, we could send a part of text to other
+   file just selecting and write : then in botton of screen
+   appear :'<,'>  must write w and the new name file you 
+   want that this selected text will go. eg. Then of select with v
+   character press :w filename
+y  yank to copy a text then of select a text with (v) 
+:r retrieve a text of other file or shell-command
+o  to insert a new line and place you in insert mode
+O  to open up a line above the cursor
+rx to replace the character at the cursor with x
+R  to replace more than one character
+ce chance until the end of a word
+cnw chance n words
+c$ chance to the end of line
+:s/old/new    sustitute an old word for a new
+:s/old/new/g   sustitute of global form
+:#,#s/old/new/g    where #,# are the line numbers of the range
+                   of lines where the sustitution is to be done
+:%s/old/new/g     to change every occurrence in the whole file
+:%s/old/new/gc    to find every occurrency in the whole file,
+		  with a prompt whether to substitute or not
+Ctrl-g   Show the location in the file
+Ctrl-O   takes you back to older positions
+Ctrl-I   to newer positions
+G to move to a last line of document
+gg to move to first line of document
+(n G) to move at the n line in document
+/ to search
+n in the search to search the same phrase
+N in the search to search the same phrase in opposite direction
+? to search in opposite direction
+% to find a matching ),},]
+:!shell-command	  execute any shell-command
+:set ic  to ignore case in a search don`t discriminate lowercase
+         of capital letters, some others options of search are
+         :set hlsearch and :set incsearch, for don`t use that
+         insert :set noic and :set nohlsearch. If you want ignore
+         for just one search command, use \c in the phrase
+         :/ignore\c 
+
+Moviéndonos por los archivos
+Ahora que ya sabemos cambiar entre los diferentes modos de Vim, veamos cómo movernos a lo largo de un archivo. Si estamos en el modo normal al presionar algunas teclas no sucede lo esperado, ya que este modo es un modo lectura y lo podemos usar para revisar todo un archivo sin cambiar nada.
+
+Si estamos en Vim las teclas de dirección no funcionarán, por otro lado, dentro de Visual Studio Code sí funcionan, pero supongamos que no y aprendamos a movernos como sería en Vim nativo para ser unas ases con esta herramienta.
+
+En Vim nos movemos con HJKL, donde:
+
+H es a la izquierda.
+J es hacia abajo.
+K es hacia arriba.
+L es a la derecha.
+Utilizar esta combinación de teclas para moverse por Vim proporciona una navegación más ágil dentro el modo normal por lo cual a pesar de que Visual Studio Code soporta el movimiento con flechas yo te recomienda que te familiarices con esta combinación.
+
+Si quieres acostumbrarte a navegar con HJKL, te recomiendo este jueguito llamado VIM Adventures donde te moverás usando esta combinación de teclas para completar cada nivel.
+
+Una vez que dominas estos movimientos podrás trabajar con comandos un poco más complejos, llamados motions, que nos harán quedar como The Flash cuando estemos en Vim.
+
+Antes de empezar a ver los motions que tiene Vim, déjame hablarte sobre una característica particular y es que si has trabajado con otros editores estarás acostumbrada a usar combinaciones de teclas, por ejemplo, CMD + c para copiar y CMD + v para pegar. A esto se le conoce como chords y aunque Vim también los utiliza, está basado en melodies.
+
+Las melodies no es otra cosa que presionar una tecla después de otra, por lo que si en Vim tenemos el comando ge significa que primero hay que presionar la g y después la e.
+
+Una vez explicado esto, continuemos.
+
+Palabra por palabra
+Entre los motions de Vim existe uno que permite que el cursor se mueva de forma horizontal desde la palabra en que se encuentra el cursor hasta el inicio de la siguiente.
+
+w salta de una palabra al inicio de la siguiente, o sea, de izquierda a derecha.
+b tiene la misma acción que w pero en sentido opuesto.
+Por otro lado si no queremos ir al inicio de la siguiente sino al final también tenemos motions para esto.
+
+e salta de una palabra al final de la siguiente, o sea, de izquierda a derecha.
+ge tiene la misma acción que w pero en sentido opuesto.
+Una palabra en Vim incluye únicamente letras y números, no están considerados los caracteres especiales. Si queremos que los caracteres especiales sean considerados parte de una palabra entonces utilizaremos las variantes en mayúsculas de las teclas anteriores W, B, E y GE.
+
+Pero Alex… ¿Cómo uso esas teclas en mayúsculas?
+
+Tenemos dos opciones para esto:
+
+Activar las mayúsculas de nuestro teclado con caps locks.
+Usar la combinación shift + tecla
+Y listo, con eso incluyes caracteres especiales al moverte entre palabras.
+
+Buscando un caracter específico
+Vim incluye movimientos horizontales a caracteres específicos, esto se logra con la tecla f seguida del caracter que estemos buscando. Por ejemplo: fl llevará el cursor a la siguiente l de la línea de código.
+
+Después de encontrar la primera ocurrencia, con la tecla ; el cursor se moverá a la siguiente y con , se moverá a la ocurrencia anterior.
+
+Por otro lado si quieres mover el cursor justo antes de la aparición del caracter que estas buscando, en lugar de usar f{caracter}, utiliza t{caracter}.
+
+Movimientos horizontales extremos
+Ya sabes ir palabra por palabra o a un caracter en específico, pero ¿qué pasa si quieres ir hasta el final de una línea o al principio en un solo movimiento?
+
+Bueno Vim tiene los comandos para que vayas a donde quieras dentro de tus archivos:
+
+0 desplaza el cursor al primer carácter de una línea.
+$ desplaza el cursor al final de la línea
+^ desplaza el cursor al primer caracter que no sea vacío de una línea.
+g_ desplaza el cursos al último caracter que no sea vacío de una línea.
+Yendo de una línea a otra
+Ya te hablé de los movimientos horizontales, ahora veamos como ir de una línea a otra. Si bien tenemos k y j para ir de arriba a abajo como si fueran nuestras flechas de dirección Vim ofrece las siguientes opciones:
+
+} salta párrafos enteros de arriba hacía abajo.
+{ salta igualmente párrafos pero en sentido opuesto, o sea, de abajo hacia arriba.
+CTRL + D mueve la vista del archivo media página hacia abajo.
+CTRL + U mueve la vista del archivo media página hacia arriba.
+Precisión de arriba hacia abajo
+Vim permite buscar patrones dentro de los archivos, esto permite buscar coincidencias de palabras como si utilizáramos el find del navegador. Como todos los comandos en Vim, está la opción para buscar hacia adelante /{pattern} o buscar hacia atrás ?{pattern}.
+
+A medida que se escribe el patrón, las palabras que coincidan con este resaltarán y al dar ENTER el cursor saltará a la primera coincidencia y podrás editar si así lo requieres.
+
+Al usar los patrones para buscar también se puede usar n que tiene como acción saltar a la siguiente coincidencia y N para la coincidencia anterior.
+
+Como a Vim le encanta que seamos rápidos y aprovechemos el tiempo, puedes usar / ENTER o ? ENTER para ejecutar la última búsqueda nuevamente.
+
+Por último puedes utilizar * para buscar la palabra en la que se encuentra el cursor.
+
+Contadores
+Los contadores son números que se anteponen a un comando para multiplicar su efecto, por ejemplo: 4w mueve el cursor cuatro palabras hacia adelante. Puedes utilizar {count}motion para multiplicar un comando N cantidad de veces.
+
+Definiciones
+El comando gd salta a la definición de lo que sea que esté debajo del cursor, en este caso la función helloWorld().
+
+Por otro lado el comando gf es utilizado para moverse a un archivo en una importación.
+
+Movimientos bonus
+Repasando, en este momento ya tienes maestría para moverte en Vim, sabes ir de palabra en palabra, buscar caracteres y patrones, ir a las definiciones y también hacer movimientos verticales. Ahora revisemos un par de trucos adicionales para que te muevas a lo largo de los archivos.
+
+gg mueve el cursos al inicio del archivo.
+{#line}gg mueve el cursos a la línea indicada.
+G mueve el cursos al final del archivo.
+## Operadores
+
+Los motions que has estado aprendiendo no son solo para moverse a través de los diferentes archivos en los que trabajas, también pueden usarse en conjunto con los operadores para editar el tu código en el modo Normal.
+
+Es por esto que tenemos la siguiente estructura:
+
+Operador: es la acción a realizar como puede ser editar, borrar, etcétera.
+Contador: establece cuántas veces se va a realizar una acción.
+Motion: representa una fracción de texto al que se le aplicará la acción definida por el operador.
+Por ejemplo: d5j borra las siguientes cinco lineas hacia abajo desde la posición del cursor.
+
+Los operadores que encontramos dentro de Vim son:
+
+Delete d este operador se utiliza para borrar el contenido desde la posición actual del cursor hasta el final de la línea
+Change c este operador borra y cambia al modo insert habilitando la escritura.
+Yank y este operador es lo que en otros editores conoces como copiar.
+Put p este operador es conocido también en otros editores como pegar.
+Si al usar estos operadores los duplicamos ejecutan su acción en toda la línea, por ejemplo dd borra toda la línea sobre la que se encuentra el cursor. Por otro lado si el operador lo utilizas en mayúsculas tomará acción desde la posición del cursor, o sea, al usar D borra desde el cursor al final de la línea.
+
+Hay un operador considerado mágico en Vim, este es el operador . que permite repetir el último cambio realizado. Por ejemplo: imagina que ejecutas dd para borrar un línea, si quieres repetir esta acción simplemente usas . y la acción vuelve a suceder.
+
+Edición con objetos de texto
+Lo que en Vim se conoce como objetos de texto se pueden entender como las entidades de un modelo de dominio de documento… pero ¿de qué se compone un documento? Bueno, se compone de palabras, frases, párrafos, etiquetas, etcétera y todo estos son objetos de texto.
+
+La forma en que se especifica un objeto de texto dentro de un comando es combinando la a que representa la unión entre la acción y el objeto incluyendo espacios o i que representa la misma unión pero sin considerar los espacios en blanco.
+
+Los objetos de texto se representan como:
+
+w para palabras
+s para frases
+’ o " para comillas
+p para párrafos
+b para bloques entre paréntesis
+B para bloques entre llaves
+t para etiquetas
+Con esto puedes obtener las siguientes combinaciones:
+
+daw para borrar una palabra.
+das para borrar una frase.
+da" para borrar algo entre comillas dobles, incluyendo las comillas.
+ci" para cambiar algo entre comillas dobles.
+dap para borrar un párrafo
+dab da( o da) para borrar un bloque entre paréntesis.
+daB da{ o da} para borrar un bloque entre llaves
+dat para borrar una etiqueta HTML.
+cit para cambiar el contenido de una etiqueta HTML.
+Veamos un ejemplo, digamos que quieres cambiar el contenido de la siguiente cadena:
+
+const saludo = 'Aprendiendo Vim en Platzi'
+
+Si utilizas la combinación ci'Hola ESC obtendrás
+
+const saludo = 'Hola'
+
+Por cosas como estas es que Vim ofrece una mayor productividad, ya que con sencillas combinaciones se obtienen poderosas acciones.
+
+Listos para escribir
+Ahora que ya dominas como moverte por Vim toca escribir algo de código y si recuerdas los modos de los que hablamos al inicio para escribir tienes que estar en el modo insert.
+
+Hay dos comandos principales que ponen a Vim en el modo de inserción: i para insertar y a para anexar. La diferencia entre ambos comandos es que i te pone en modo de inserción antes del cursor. Mientras que a te pone en modo inserción después del cursor.
+
+En este momento debes de sospechar que tanto i como a tienen su contraparte en mayúsculas como otros tantos comandos en Vim y sí, tienes razón. I inicia el modo de inserción al principio de la línea actual mientras que A lo hace al final de la línea.
+
+Los dos comandos que acabamos de revisar aunque son los principales para comenzar a escribir en Vim no son los únicos, también puedes usar:
+
+o inserta una nueva línea debajo de donde se encuentra el cursor y se queda listo para escribir.
+O inserta una nueva línea encima de la actual y también se queda listo para empezar a ingresar texto.
+gi inicia el modo de inserción en el último lugar donde dejaste de estar en modo de inserción. Imagina que dejaste el modo de inserción por error y quieres volver al mismo punto donde lo dejaste, bueno, para esa esa situación este comando será tu mejor amigo.
+Pero esto no es todo, dentro del modo de inserción hay comandos útiles que te ayudarán a corregir typos sin tener que regresar al modo normal.
+
+CTRL + h borra el último carácter escrito.
+CTRL + w borra la última palabra escrita.
+CTRL + u borra la última línea escrita.
+Una vez que esta estás en el modo de inserción Vim se comporta casi como cualquier otro editor de texto, estando en este modo si deseas volver al modo norma basta con presionar ESC.
+
+Explorando el modo visual
+El modo visual de Vim equivale en otro editor al momento en que quieres seleccionar texto y lo haces con el ratón, pero obviamente estando en Vim no quieres usar el ratón, para eso están los motions. Este modo lo encuentro muy útil ya que te da una respuesta visual mientras vas seleccionando el texto.
+
+Existen tres formas de iniciar el modo visual, que son:
+
+v inicia el modo visual por carácter, esto quiere decir que cuando te desplazas se va seleccionando carácter por carácter.
+V inicia el modo visual línea a línea, lo cual quiere decir que al desplazarse se seleccionan líneas completas.
+CTRL + V inicial el modo visual por bloque, en este modo al desplazarse se van seleccionado bloques de texto.
+Hay que tener en cuenta que el modo visual funciona de forma opuesta al modo normal. Esto significa que mientras en el modo normal primero se define el operador y luego el texto al que se le aplica la acción, en el modo visual primero se selecciona el texto y luego se escribe el operador.
+
+Trabajar en más de un archivo a la vez
+Vim soporta dividir pantalla con más de un archivo y también pestañas. Tiene la versatilidad de que permite crear, redimensionar, reorganizar y moverte entre las divisiones y las pestañas de forma bastante sencilla.
+
+Divisiones de pantalla
+Dividir tu espacio de trabajo nunca había sido tan sencillo, puedes dividir tu espacio de trabajo en ventanas divididas de forma vertical y horizontal.
+
+Para dividir el espacio de trabajo tenemos dos comandos:
+
+:sp {archivo} genera una división horizontal.
+:vsp {archivo} genera una división vertical.
+La combinación de teclas (CTRL + W) + hjkl permite que te muevas entre cada archivo.
+
+Pestañas
+Si prefieres trabajar en pestañas en lugar de dividir la pantalla los comandos para lograr esto son:
+
+:tabnew {archivo} para abrir el archivo en una nueva pestaña.
+:tabn para ir a la siguiente pestaña.
+:tabp para ir a la pestaña anterior.
+
+Si quiero ingresar numeración al inicio de las líneas que empiecen con palabras
+:%s/^\(\w\+\)/\=line('.') . '. ' . submatch(1)/

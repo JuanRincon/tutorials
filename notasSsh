@@ -1,0 +1,7 @@
+Acceder a puerto  4000 del servidor por el puerto 8000 del cliente conectandose por ssh al puerto 2222 del servidor
+	ssh -L 8000:localhost:4000 -p 2222 juan@192.168.78.222
+
+Copiar archivos entre servidor y local
+	scp origen destino
+
+

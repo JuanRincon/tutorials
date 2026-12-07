@@ -1,1 +1,320 @@
-/mnt/d/DiscoExtraible/Estudio/Platzi/Git/notas_git.txt
+COMANDOS APRENDIDOS GIT
+
+AYUDAS: man git, man git config, info git, git --help, git --help -a
+
+touch es un comando del terminal dentro de git que me permite crear archivos
+
+vim es un editor de texto dentro de git, para salir se teclea ESC y se ejecuta
+wq: si quiere guardar cambios, q o q! para salir sin guardar cambios.
+
+rm es una orden del términal que me permite borrar archivos
+
+rm -rf es un comando del términal que me permiter borrar carpetas
+
+git : notifica el comando git, lo que se escribe de ahí en adelante son los
+subcomandos o tareas que va a ejecutar git
+
+git init : me crea repoisitorios, si quiero hacerlo en una carpeta en particular
+le agrego al comando el nombre de la carpeta
+
+git status : muestra archivos creados que no son repositorios y se encuentran
+en nuestro working directory (no trackeados), en este caso saldrían en rojo.
+
+git add [archivo]: Nos agrega al archivo al staging area(el limbo) ** -A** nos agrega todos los archivos
+y aparecerán en verde cuando le demos git status. Cada que hago una modificación en mi archivo debo
+ejecutar este comando para que me reconozca los cambios.
+git rm --cached: Nos devolvemos un paso
+git rm -f [file]: Elimina el archivo por completo.
+git add -n [file]: Que no haga nada
+
+git config: Así sólo arroja información sobre las diferentes variables que tiene git config o como funciona
+
+git config --list: muestra las variables configuradas de git
+
+git config --list --show-origin: muestra donde están las configuraciones guardadas
+
+git config --global user.name "name": para cambiar el nombre de usuario de manera global, también se puede
+                                      cambiar de manera local --local, para el sistema --system, o para un 
+                                      archivo --file
+git config --global user.email "email": para cambiar el correo de manera global, también se puede
+                                      cambiar de manera local --local, para el sistema --system, o para un 
+                                      archivo --file
+
+git config --global core.editor "atom --wait" : configura a atom como editor
+de git.
+
+git config --global init.defaultBranch main : cambia el nombre de la rama master por defecto por main
+
+git commit -m "comentario de repositorio" : Último estado para añadir el repositorio,
+luego de haber estado en el working y en el staging
+
+git commit -a -m ""
+
+git commit -–amend: concatena nuevos cambios con cambios previos.Sirve para agregar cambios que no puse a mi anterior commit, tanto a los comentarios, como a los cambios que haga en un archivo para incluirlos en el mismo commit. Si deseo sobre escribir los comentarios lo haria con (git commit --amend -m "Comentario a sobre escribir")
+
+git grep : sirve para buscar una palabra en los archivos contenidos en los repositorios
+
+git grep -n palabra : busca cuales son las líneas en que se encuentra la palabra
+
+git grep -c palabra : muestra la cantidad de coincidencias de la palabra en cada archivo del repositorio
+
+git grep -c "<p>" : muestra la cantidad de parrafos que hay en html
+
+git log -S "cadena_de_texto" : busca la cadena de texto en los logs de la rama o branch en el que está actualmente
+
+git show: muestra el último cambio que hice
+
+git show branch: Muestra cuáles son las ramas que existen y cuál ha sido su historia
+
+git show branch -all: Igual que el anterior pero nos muestra un poco más de datos
+
+gitk: Es una versión gráfica de todos los cambios y ramas desarrollados en git
+
+tag: es para la etiquetas de git, existen dos clases de etiquetas anotadas y
+ligeras, la anotada se diferancia por una anotación que se le hace adicional.
+Ej: etiqueta anotada : git tag -a 0.5 -m "Anotación que le deseamos poner a la etiqueta"
+con este ejemple se etiqueraría la última versión.
+Para etiquetar otra versión se le indicaria el hash del commit que se quiere etiquetar,
+y para visualizar los hash se utiliza (git log).
+
+git tag: nos permite agregar etiquetas a nuestros cambios.
+
+git tag -a : para la anotación
+
+git tag -m : para el mensaje
+
+git tag -a "anotación de como le pongo al tag" -m "mensaje con el que reconozco los cambios que representa el tag": Así es que creo un tag, para nombrarlo y reconocer lo que significa el tag
+
+git tag -l nos muestra la lista de etiquetas o tags
+
+git tag -f para renombrar etiquetas. Ej: git tag -f -a 0.1 -m "Iniciando proyecto" b65bb8f28c8f99ceb184ebdded62b573bfe0b6a0
+
+git tag -d [nombre del tag]: para borrar etiquetas. Ej: git tag -d 1.0
+
+git push origin :refs/tags/[nombre del tag]: sirve para borrar un tag desde git en github
+
+git show-ref --tags: Muestra el historial de tags que corresponden las versiones
+
+git log: nos muestra la historia de todos los commits que hemos realizados. Permite ver el historial de lo que se ha hecho en nuestro proyecto, el rastro que ha dejado en el tiempo en nuestro proyecto.
+
+git log --stat: muestra los cambios realizados en el historial de commits
+
+git log --oneline : pone el sha en un conjunto de caracteres más resumido
+conjunto de caracteres más pequeño, pone resumen de commit y qué es cada
+commit
+
+git log --all: me muestra todo lo que se ha guardado en repositorios
+
+git log --all --graph: grafica la forma en que funcionan las ramas o branches
+
+git log --all --graph --decorate --oneline: muestro de manera gráfica todo
+de una manera mucho más comprimida
+
+git log --oneline --graph, aquí tiene multiples parametros, el graph sirve
+para mostrar el gráfico de como va avanzando en la historia de mi proyecto
+
+git log -2 : permite ver la cantidad de commits que yo quiera ver
+
+git log -S "cadena_de_texto" : busca la cadena de texto en los logs de la rama o branch en el que está actualmente
+
+git reflog: Muestra absolutamente todo el historial, incluso de cosas que se han borrado y que no pueden recuperarse con git reset, aunque no puedan recuperarse.
+
+git diff 2eb1842 : Muestra diferencias entre dos estados, en este caso se le puso
+el sha resumido con git log --oneline para que nos arroje los cambios entre el
+estado actual y el commit que le puse, en el git diff hay que tener en cuenta
+el orden de comparación porque el me muestra los cambios del primero que pongo
+con el segundo que pongo.
+
+git reset --soft [sha-1]: lo que hace es borrar nuestro último commit,
+pero sin quitarnos es stage, sin quitarnos los archivos que hemos modificado.
+
+git reset --mixed [sha-1]: lo que hace es quitar los commits y quitar los
+archivos que estaban en ese commit de stage.
+
+git reset HEAD [nombre del archivo] : borra de la cabecera de forma manual
+alguno de los archivos allí incluidos.
+
+git reset --hard [sha-1] : nos borra todos los estados y archivos que se encuentren
+en nuestra cabecera o último estado en que nos encontremos.
+
+
+git branch [nombre de la rama] : crea una rama del proyecto principal con
+el nombre de la rama que le queramos colocar
+
+git branch -l : lista la ramas que tengo
+
+git branch -d [nombre de la rama] : borra la rama que le asigno
+
+git branch -D [nombre de la rama] : forza el borrado de ramas
+
+git branch -m [nombre_inicial nombre_final_de_la rama] : cambia el nombre de la rama
+
+git branch -r : muestra el nombre de las ramas remotas traidas por ejemplo de github
+
+git branch -a : muestra todas las ramas tanto locales como remotas
+
+git checkout [nombre de la rama] #NotaImportante: despues de poner el número de la rama debe ir el nombre del archivo# : me permite moverme a otra rama
+
+git checkout [sha_2] : me permite cambiar de commit
+
+git checkout -b : permite crear una rama y navergar a esa rama en ese mismo
+momento
+
+git checkout --[nombre del archivo] : resetea modificaciones del archivo
+
+git merge [nombre de la rama] : permite mezclar la rama en mensión en la rama
+en la que me encuentre en la actualidad.
+
+git remote add origin [la url copiada de github]: nos asocia la Url de github
+con nuestro git
+
+git remote set-url origin [acá pegamos la Url que traemos de github por ssh]: nos sirve para cambiar la url de origin
+
+git pull origin master: me trae el contenido de la rama principal en github
+
+git pull origin master --allow-unrelated-histories: obliga a git a concatenar versiones diferentes de git con github
+
+git push origin master: envía el contenido de mi rama principal a github
+
+git push origin master --tags: envía los tags que he creado
+
+git push origin :refs/tags/[nombre del tag]: sirve para borrar un tag desde git en github
+
+git rebase nombre_de_la_rama_que_quiero_unir_a_otra: sirve para reescribir la historia de nuestro proyecto para
+quitar las bifurcaciones hechas con merge y que todo quede en una sóla linea
+de tiempo. Finalmente se borra una rama que fusiono con otra, primero se le hace rebase a la rama que voy a eliminarcon respecto a la rama que si va a quedar, y luego lo hago a la rama que va a quedar. Hay que tener en cuenta que toca cambiar de rama para hacer este proceso.
+
+git rebase -i : es una forma interactiva de reescribir con rebase, hay que
+procurara al reescribir la historia hacerlo sólo en nuestro proyecto local
+para no afectar la de otros participantes
+
+git stash : Guarda el estado actual de un trabajo sin hacer modificaciones
+en ningun otro estado de git, para guardar el trabajo actual sin hacer
+ninguna variación en nada más.
+
+git stash pop : sirve para retomar algo que estaba haciendo para regresar las modificaciones sin perder todo el contenido de alguna rama
+
+git stash branch nombre_de_la_rama : pone el stash en una rama específica, puede ser una nueva rama donde puedo hacer luego un commit de lo que tengo en stach
+
+git stash list : lista los stach que tenga en mi ramas
+
+git stash drop [nombre del stach] : sirve para borrar el stach listado
+
+git stash apply : nos permite aplicar el último cambio que hemos hecho,
+también puedo seleccionar el stash que quiera dandole la lista de stash
+**git stash list** y dandole el valor del stash que quiero seleccionar
+**git stash apply [stash@{2}]**
+
+git clean --dry-run : Especifica los archvios que depuraria el comando clean
+
+git clean -f : borra los archivos que git identifica como basura y que esté indexado en git (excluye el contenido de .gitignore), que se pueden ver con git clean --dry-run
+
+git cherry-pick [sha] : Nos permite llevar un commit de una rama
+o otra, sin necesidad de fucionar toda una rama con un merge, se usa por ejemplo cuando hicimos cambios en una rama que no era y queremos llevarla a la que si es, o cuando no hemos terminado una versión de una rama y queremos llevar algo que ya está como commit a la rama master, o cualquier otra.
+
+git clone : sirve para clonar un repositorio de github
+
+git clone [url del proyecto que se quiere clonar]
+
+git clone --bare [url del proyecto que se quiere clonar] [nombre_de_carpeta_contenedora]/.git  //Con esto clona el proyecto con el nombre de la carpeta contenedora que yo deseé ponerle, además con el /.git comprime y oculta el contenido, para poder verlo y usarlo es necesario usar los siguientes comandos:  cd [nombre_de_carpeta_contenedora], ls (nos muestra el contenido vacio), git config --unset core.bare, git reset --hard
+
+git shortlog :  Muestra un log de lo que cada persona del equipo a hecho en el proyecto
+
+git shortlog -sn : Muestra la cantidad de logs por persona en el proyecto
+
+git shortlog -sn --all : Igual al anterior pero además muestra los commits borrados
+
+git shortlog -sn --all --no-merges : Además a lo anterior no incluir los merges porque alteran los logs hechos por persona 
+
+git config --global alias.stats "git shortlog -sn --all --no-merge" : crea un alias para el comando git shortlog ... para con el nombre de stats
+
+git blame nombre_del_archivo : Quien intervino en cada una de las líneas existentes en el archivo
+
+git blame nombre_del_archivo -c : Igual al anterior pero organizando por indentación la información
+
+git blame css/estilos.css -L32,53 : Muestra quien intervino en el archivo de la ruta especificada desde la línea 32 a la 53
+
+git blame css/estilos.css -L32,53 -c : Igual al anterior pero con indentación
+
+
+
+"Conectar a github por ssh": el procedimiento para windows y linux es el mismo
+y los pasos son los siguientes
+
+	1. Desde el home se escribe ssh-keygen -t rsa -b 4096 -C "email al que va a estar conectado"
+	2. luego va a declarar la ruta por defecto (es recomendado dejarlo ahí)
+	3. posteriormente pide un passphrase que se puede poner o no, y pide confirmación
+	4. confirma que la llave ha quedado guardada, lo hace como carpeta oculta
+	5. revisamos que el servidor de llaves esté prendido con el comando   eval $(ssh-agent -s)
+	6. saca un mensaje como este   Agent pid 656    este último número puede ser diferente
+	7. finalmente añadimos la ruta de la llave así   ssh-add /home/toles/.ssh/id_rsa
+	8. para confirmar sale un mensaje     Identity added
+
+
+
+
+"Para mac por ssh a github es un proceso similar": los pasos son los siguientes
+
+	1. Desde el home se escribe ssh-keygen -t rsa -b 4096 -C "email al que va a estar conectado"
+	2. luego va a declarar la ruta por defecto (es recomendado dejarlo ahí)
+	3. posteriormente pide un passphrase que se puede poner o no, y pide confirmación
+	4. confirma que la llave ha quedado guardada, lo hace como carpeta oculta
+	5. revisamos que el servidor de llaves esté prendido con el comando   eval "$(ssh-agent -s)"
+	6. saca un mensaje como este   Agent pid 656    este último número puede ser diferente
+	7. en la carpeta oculta .ssh buscamos el archivo config (si no existe hay que crearlo de la
+	   siguiente manera); vim config 
+		Host	*
+				AddKeysToAgent yes
+				UseKeychain yes
+				IdentityFile ~/.ssh/id_rsa
+	   Se guarda y listo
+	8. Vuelve al home con   cd 
+	9. finalmente le damos añadimos la ruta de la llave así   ssh-add -K /home/toles/.ssh/id_rsa
+	10. para confirmar sale un mensaje     Identity added
+
+Luego de todo esto copiamos la llave pública, vamos a github, en configuración buscamos llave ssh
+le decimos nueva llave, introducimos una descripción, copiamos la llave pública, y le decimos agregar.
+
+Una vez que tenemos nuestra llave pública en github, vamos al proyecto que queremos comunicar con nuestro
+entorno local en git, vamos al botoon Code, y en ssh copiamos la dirección.
+
+Volvemos a nuestro proyecto local en git, y le damos los siguientes comandos
+	1. git remote -v    para ver la Url de nuestros repositorios
+	2. git remote set-url origin [acá pegamos la Url que traemos de github por ssh]
+	3. git remote -v    para validar que haya cambiado la Url
+	4. traemos primero el repositorio que está en github con   git pull origin master  y con esto nos pide confirmación
+	5. luego enviamos lo que tenemos con   git push origin master
+	6. Si queremos enviar otras ramas cambiamos de rama con   git checkout [nombre de la rama] y luego   git push origin [nombre de la rama]
+Nota: si nombramos la conexión con un nombre diferente de origin, se le pone ese nombre y no el origin
+
+GITHUB CLI (gh)
+
+To install:
+
+(type -p wget >/dev/null || (sudo apt update && sudo apt install wget -y)) \
+	&& sudo mkdir -p -m 755 /etc/apt/keyrings \
+	&& out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+	&& cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+	&& sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+	&& sudo mkdir -p -m 755 /etc/apt/sources.list.d \
+	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+	&& sudo apt update \
+	&& sudo apt install gh -y
+
+To upgrade (mandatory), the next commands get a steps to setup and confirm your identity by a link in your github web:
+
+sudo apt update
+sudo apt install gh
+
+To create a new repo:
+
+gh repo create <repo-name> --public   
+
+GitHub API via cURL: Use a personal access token to send a request to the API endpoint:
+
+curl -u 'your-username' https://api.github.com/user/repos -d '{"name":"<repo-name>"}'   
+
+Once the remote repository is created using either method, you can add it as a remote and push your code using standard Git SSH commands:
+
+git remote add origin git@github.com:<username>/<repo-name>.git
+git push -u origin main   

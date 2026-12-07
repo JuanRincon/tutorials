@@ -1,1 +1,649 @@
-/mnt/d/DiscoExtraible/Estudio/notasLinux
+
+
+
+
+
+
+
+
+
+
+
+
+
+ANOTACIONES UNIX/LINUX Segunda edición
+A. Catalina Gallego/ M. Catalina Gallego
+
+
+
+ANOTACIONES DE LINUX
+
+Algunas de las cosas importantes de Linux es el sistema de ayudas
+
+El primer sistema de ayudas es aquel con el que cuenta directamente el própio términal que se ejecuta básicamente con la orden man, que sirve para consultar el funcionamiento o la sintaxis de una orden, el sistema muestra toda la documentación completa que está disponible sobre ella. Entre las principales ordenes con las que se pueden ejecutar este comando para ayuda son:
+
+man sudo_root
+info info
+man -f : este comando sirve para evitar que se muestre toda la información en la pantalla por ejemplo (man -f time)
+whatis : busca la palabra suministada por todo el manual y resulta útil para ver un pequeño resumen sobre cada una de las referencias encontradas. Por ejemplo whatis intro.
+
+Otro de los sistema de ayuda lo encontramos en la documentación es el programa info que viene ordenado dentro de las distros de Linux
+
+También documentación adicional de los FAQ y HOWTOs
+
+Una forma sencilla de buscar ayuda sobre linux es a través de la comunidad, ya sea directamente en las pagínas autorizadas de las distribuciones, ó  en foros de la web, especialmente en comunidades y lugares formalizados.
+
+Tipos de archivos en unix
+
+Archivos ordinarios: empleados para almacenar datos, textos, programas, etc.
+
+Directorios: es un archivo que agrupa un conjunto de archivos
+
+Archivos especiales: El acceso a los dispositivos se realiza mediante estos archivos, que representan cada uno de los dispositivos físicos
+
+Archivos ocultos: se les dice también archivos punto porque comienzan con el carácter [.], Algunos de estos archivos contienen información crucial para la configuración de programas o para la realización de tareas.
+
+Enlaces duros y enlaces simbólicos
+
+Enlaces duros: es un segundo nombre para llamar un mismo archivo, cuando lo creo, el archivo es borrado solamente cuando se eliminan todos los nombres que contienen el mismo archivo, permite que se ocupe menos espacio en el disco, ya que no se copia repetidas veces el mismo archivo.
+
+Enlaces simbólicos: Los enlaces duros no permiten asignar más de un nombre a un directorio. Tampoco se puede hacer un enlace de un archivo perteneciente a un sistema de archivos localizado en otra máquina de la red. Con el uso de enlaces simbólicos se solucionan estos problemas. Un enlace simbólico es un archivo que contiene el nombre de otro archivo, de forma que cuando se hace referencia al enlace simbólico ésta se dirige al archivo apuntado por el enlace. También puede crearse un enlace simbólico que apunte a un directorio produciendo el mismo efecto
+
+Los nodos-i
+
+Es creado cuando se crea un archivo, contiene la información necesaria para que Unix pueda manipular el archivo. Unix mantiene una tabla con todos los nodos-i del sistema de archivos. Dentro de esta tabla cada nodo es identificado mediante un número llamado el número-i. El nodo-i es lo que realmente identifica al archivo, pues hay un sólo nodo-i por cada archivo. Asimismo, el número-i también es único, puesto que especifica la posición ocupada por el nodo-i en la tabla de nodos-i.
+Haciendo uso de esta tabla, Unix realiza los accesos al sistema de archivos. Así por ejemplo, decimos que un directorio contiene archivos. Sin embargo esto no es del todo cierto, en realidad el directorio no contiene los archivos propiamente dichos, sino todos los nombres de los archivos que a él pertenecen junto con su número-i. Con este enfoque se reduce considerablemente el espacio necesitado para los directorios.
+
+Los sistemas de archivos
+
+Esta expresión se emplea para referirse a toda la estructura de directorios del sistema. Se dice que el árbol de directorios de Unix está compuesto por varios sistemas de archivos. Según esto un sistema de archivos sería un directorio y todos los archivos y subdirectorios que haya por debajo de él.
+
+Para que el contenido de un sistemas de archivos sea accesible por los usuarios el sistema debe montarse dentro de la estructura de directorios de Unix. Ésta es una operación que lleva a cabo el administrador del sistema mediante la orden mount.
+
+El camino o path
+
+Es una secuencia de caracteres que nos indica el camino o ruta que contiene los nombres de los directorios separados por barras [/], por lo que es necesario pasar para llegar desde el directorio raíz hasta el archivo en cuestión. Se pueden identificar varias clases de caminos:
+
+Caminos completos o absolutos, hacen referencia de una forma única a la situación de un archivo en  él arbol de directorios.
+
+Caminos relativos: En ellos se indica de forma análoga la secuencia de directorios que hay que atravesar hasta llegar al archivo deseado desde el directorio actual.
+
+Directorio actual o de trabajo:  Es el directorio en el cual se encuentra actualmente. Para hacer referencia al directorio actual se puede utilizar el [.] para indicarlo. Por ejemplo, para copiar el archivo informe.txt del directorio alfredo en el directorio actual deberá escribir:
+$ cp alfredo/informe.txt .
+
+Directorio padre:  El directorio padre es el que contiene al directorio actual, cuando necesite hacer referencia al directorio padre puede utilizar dos puntos seguidos [..] al especificar la ruta. Por ejemplo, si el directorio actual es home podría teclear:
+$ cp alfredo/informe.txt ../
+para realizar una copia del archivo informe.txt en el directorio raíz.
+
+Directorio casa: El directorio casa hace referencial al usuario con el cual ingreso al sistema. En Bach o TC-Shell puede hacer referencia al directorio casa empleando el caracter acento de la ñ [~].
+
+Sintaxis de las órdenes en Unix
+
+Aunque normalmente utilizará la línea de órdenes para teclear una orden de cada vez debe saber que puede contener varias, simplemente separándolas por un punto y coma [;]. Ej:
+$ date; uptime; cal 2016
+
+Habitualmente a la orden le sigue adicionalmente otra información: los argumentos. Los argumentos se separan de la orden y entre sí por espacios en blanco. Hay dos tipos de argumentos: las opciones y los parámetros. Las primeras consisten en un guión (-) y una letra, se ponen dos guiones seguidos(- -) cuando la opción no es una letra sino una palabra. Los parámetros van a continuación y suelen contener todo tipo de información que necesita la orden para llevar a cabo su tarea, como por ejemplo los archivos sobre los que debe operar.
+
+Comandos importantes para recordar
+
+El listado completo de los comandos de los que disponemos en el terminal los podemos ver en usr/bin y consultar su funcionamiento con el manual man.
+
+cal: calendario, muestra el mes actual, pero puede mostrar el año completo con la opción [-y]
+o los meses anterior y posterior con la opción [-3].
+
+date: fecha
+
+ls: list es el significado, su sintaxis es [-aslrdgFCR1]
+-a: all, muestra todos los archivos, incluyendo aquellos ocultos
+-r: reverse, muestra la salida en orden inverso
+-1: muestra sólo una línea por cada archivo
+-F: muestra los directorios susceptibles a ser ejecutados.
+-R: recursive, indica un listado completo de todos los archivos que cuelgan de un directorio
+-S: lista los archivos por tamaño de mayor a menor
+-s: permite conocer el espacio en bytes ocupado por un archivo o un directorio.
+-l: long, se usa para conocer toda la información completa sobre un archivo, después de teclear esta opción nos saldrán los archivos con unas columnas que contienen la información en el siguiente orden de izquierda a derecha. Un carácter indicando el tipo de archivo (d es directorio, [-] indica un archivo ordinario, l indica que se trata de un enlace simbólico). Una cadena de 9 caracteres indicando los permisos atribuidos al archivo(usuario, grupo, y otros usuarios en su respectivo orden donde se especifica también es su respectivo orden los permisos de lectura (r), escritura (w), y ejecución (x). Un número que indica el número de enlaces duros. El nombre de usuario que creó el archivo. El grupo al que pertenece el archivo. El tamaño del archivo en bytes. La fecha. La hora. Y por último una columna que indica el archivo al que se está refiriendo.
+-g: es un opción que se usa cuando el sistema no muestra el grupo con la opción -l
+-d: permite conocer información relativa a un directorio.
+
+pwd: print working directory.
+
+mv: move, su sintaxis es: mv [-if] archivo… directorio
+
+cd: change directory, permite cambiar el directorio actual por otro especificado.
+
+cp: copy, su sintaxis es: cp [-ipr] nombre1… nombre2 
+
+cp -r [carpeta] [destino]
+Copia una carpeta hacia un nuevo destino
+
+mkdir: make directory, crea carpetas,  su sintaxis es: mkdir [directorio]...
+
+rm: remove,  su sintaxis es: rm [-fir] archivo...
+
+rmdir: remove directory,  su sintaxis es: rmdir directorio…
+ln: link, es para crear un enlace duro,  su sintaxis es: ln archivo enlace
+
+ln -s: permite crear enlaces simbólicos, su sintaxis es: ln -s archivo enlace
+ 
+cat: sirve para visualizar un archivo
+
+cat > archivo : sirve como editor de texto rápido guardando el contenido en el nobre del archivo que le ingresemos, para salir ctrl + d.
+
+cat » archivo : escribe debajo del texto del archivo ya existente sin borrar el contenido anterior
+
+echo: imprime en pantalla un texto
+
+type: muestra si existe un comando ejecutable que le especificamos y en algunos casos la ruta en la que existe en nuestro sistema. Ej: type cd, type ls, type rm
+
+type -a: muestra la coincidencias donde existe el comando que le especificamos
+type -t: muestra el tipo de comando que le especificamos
+
+mount: monta una estructura de archivos, sin parámetros permite averiguar qué sistemas de archivos están montados.
+
+Who: permite conocer que usuarios estan conectados en ese instante
+
+file [carpeta]
+Muestra las características de un archivo
+
+wc [file]
+Te muestra cuántas líneas, palabras y bits tiene un archivo
+wc  -l [file] Especifica únicamente las líneas
+wc  -w [file] Especifica únicamente las palabras
+wc  -c [file] Especifica únicamente los bits
+
+finger:  Da a conocer información personal sobre el usuario, basta con indicar el nombre del usuario
+
+chfn: Logra modificar la información accesible mediante finger.
+
+groups: Permite saber a qué grupos pertenece la cuenta
+
+whoami: Who Am I, podrá conocer a que usuario pertenece
+
+id: muestra información sobre identificación del usuario, identificación del grupo que pertenece y además, otros grupos e identificadores de grupos a los que pertenece el usuario desde el que se ejecuta este comando.
+
+chmod: change mode, modifica los permisos de los archivos que haya creado o esté manipulando, su sintaxis es: chmod [-R] [ugo] [+-rwx] archivo… R(recursive) aplica cambios a todos los archivos contenidos en el directorio. En ugo se especifica  usuario, grupo y otros usuarios,  de acuerdo a quien se le vaya a modificar el permiso, si van a ser todos se utiliza [-a] all. Luego rwx indican lectura, escritura y ejecución. El signo (+ -) se indican si se agrega o elimina cada permiso. Ej. Las dos siguientes ordenes son equivalentes
+$ chmod a+rx programa
+$ chmod +rx programa
+También se puede utilizar la orden chmod con permisos con número octal de tres cifras nnn con la siguiente sintaxis: chmod nnn archivo. De esta manera se resume toda la información de manera octal, la explicación de esto se puede ver más adelante en permisos de acceso. Ej.
+$ chmod 640 archivo
+
+umask: mascara de permisisos, especificando esta máscara conseguirá limitar los permisos con los que se crearán los archivos nuevos. Los permisos seleccionados en umask, son los permisos que NO serán asignados a los archivos nuevos. La sintaxis es: umask nnn. Ej.
+$ umask 007
+Estará diciendo que los archivos que se creen a partir de ahora no tendrán ningún permiso activado para el resto de usuarios del sistema.
+
+chown: change owener, cambio de propietario de un archivo, sintaxis:
+chown [-R] propietario archivo...
+
+chgrp: cambio de grupo de un archivo, sintaxis chgrp [-R] grupo archivo
+
+du: disk used, permite determinar el número de bloques ocupado por un archivo o directorio. Sintaxis: du [-ask] nombre…
+El parametro -s (sum) hace que muestre sólo la suma total, mientras que -a (all) muestra un detalle completo del espacio usado por los archivos y subdirectorios. -k permite ver el espacio en KB.
+
+quota:  limita el número de kilobytes con objeto de repartir los recursos y así evitar un uso abusivo por parte de algunos usuarios. En este caso se puede utilizar la orden quota para determinar tanto el espacio usado como el límite impuesto. La sintaxis es: quota [-v]
+
+df: sirve para conocer cuál es el estado de ocupación de los discos duros del sistema. La orden muestra una línea por cada sistema de archivos dando cuenta del tamaño total en bloques y de la parte de éste que está ocupada. Tambien se puede usar la opción -k para mostrar la info en KB si esta no viene así por defecto.
+
+chsh: es para cambiar el shell que permanece por defecto
+
+history: muestra el historial de ordenes dependiendo del numero que le pongamos o de la configuración de la variable definida para este fin.
+
+env: funciona para averiguar qué variables formarán parte del entorno de las órdenes que ejecute desde el shell
+
+export: esta orden sirve para añadir una variable al entorno.
+
+En WSL (Windows Subsistem for Linux) cuando tengo solamente creado usuario root, para crear otro usuario administrador hago lo siguiente:
+
+sudo adduser nombre_usuario                      crea el usuario en el /home y le pongo la contraseña
+sudo usermod -aG sudo nombre_usuario       le da permisos de administrador al usuario que acabo
+						 de crear, el -aG significa add Group sudo, para añadir a 					             sudo
+
+Ahora ejecuto el cmd de Windows como administrador y ejecuto el siguiente comando:
+
+ubuntu2004 config --default-user nombre_usuario        Al comienzo escribí 2004 porque esa es la
+							     version de ubuntu que tengo, pero se pone
+							     la que esté instalada en el WSL
+
+ifconfig
+Muestra la información de tu red
+ping [ip_dominio]
+Consulta la disponibilidad de esa IP en tu red o internet
+wget [id_dominio]
+Descarga el archivo o recurso de esa IP o dominio
+netstat -i
+Muestra las interfaces de red y su estado
+traseroute: Mustra todas las ip’s por las que pasa para llegar a un dominio   
+
+
+
+Permisos de acceso
+
+Se le pueden otorgar permisos de acceso tanto a archivos como a directorios, estos se presentan en tres tipo, usuario, grupo y el resto de los usuarios del sistema, normalmente el propietario del archivo o carpeta es la persona quien la crea. En los archivos para poder ver el archivo debe tener habilitado el permiso de lectura, de otra manera no se puede acceder a la escritura y ejecución. Mientras que en las carpetas opera de una manera un poco diferente.  El permiso de ejecución es único que debe de tener un archivo para considerarse ejecutable, a diferencia de Windows, en el que se consideran ejecutables es por el tipo de extensión.
+
+En los directorios o carpetas el permiso de lectura quiere decir que el usuario puede ver el contenido del directorio. Un permiso de escritura es indicativo de que el usuario puede hacer cambios en el directorio. Por ejemplo, puede mover archivos o copiarlos, o crear otros directorios. El permiso de ejecución permite seleccionar ese directorio como directorio actual o utilizarlo como parte en un nombre de camino.
+
+Si el directorio tiene permiso de lectura exclusivamente el usuario puede ver qué archivos hay en él, o entrar en un subdirectorio. Tampoco puede cambiar el directorio actual a ese directorio utilizando la orden cd.
+
+Si lo que se pretende es mantener un subdirectorio llamado pub en su directorio casa con información pública, accesible por cualquier usuario. Este directorio tendrá permiso de lectura y ejecución para los otros usuarios del sistema. Al no asignarles permiso de escritura evitará que cualquiera pueda modificar su contenido. Suponga, además, que no quiere que el contenido de su directorio casa sea público. Para ello bastará con eliminar el permiso de lectura del mismo, pero manteniendo el de ejecución. Gracias a esto los usuarios podrán escoger el directorio pub como directorio actual y acceder a su contenido normalmente.
+
+En el número octal de tres cifras cada letra nnn que representan un número otorga permisos en su respectivo orden a usuario, grupo, otros. Para tomar el valor que adquirirá sólo el usuario se determina que permisos se otorgaran remplazándolos en un sistema binario, por ejemplo. Si fuera a otorgar permiso de sólo lectura y escritura se toma como referencia el número binario 110, el numero cero que está en la posición de ejecución significa que no será otorgado este permiso, cada número tiene un valor que será remplazado en caso de habilitarse, así usuario siempre tomará el valor de 4, grupo el valor de dos y ejecución el valor de 1. En este caso la suma de estos valores nos da el valor de 6, ya que la ejecución no está habilitada, no suma. Notese que los cambios del número binario dan como resultado diferentes valores desde el cero hasta el siete, es por eso que se le llama número octal, son ocho números incluidos y cada valor indica algo diferente, cero no da permiso a ninguno, siete a todos, cuatro sólo lectura, dos sólo al escritura, uno sólo ejecución, y la combinación de estos dan como resultado otros valores, 6 lectura y escritura, 5 lectura y ejecución, 3 escritura y ejecución. El mismo procedimiento se realiza para completar los permisos de grupo y de otros, lo que queda expresado como en el siguiente ejemplo: $ chmod 640 archivo donde la modificación de permisos le asigna al usuario permiso de lectura y escritura, al grupo sólo lectura, y ningún permiso a otros.
+
+
+Comodites y otros útiles
+
+Algo importante para recordar son los comodines y sus usos.
+
+El [*] sirve para remplazar un caracter o una cadena de estos.
+
+El [?] me remplaza un sólo caracter.
+
+Los corchetes [] sirven para especificar un rango de letras o de números en los que se encuentra un archivo o carpeta, con estas facilito la busqueda .
+$ ls .[a-zA-Z]*
+
+Las llaves {} permiten especificar un conjunto de archivos encerrados entre ambas. Por ejemplo, para copiar los archivos aplicación1 y aplicación2 que se encuentran en el directorio /etc/miaplicación/bin en el directorio casa podríamos emplear:
+$ cp /etc/miaplicación/bin/{aplicacion1,aplicacion2} ~
+
+El [;] sirve para ejecutar varios comandos de manera simultanea. Ej. ls; touch juan; date . Nos mustraría el listado de carpetas y archivos del directorio actual, crearía el archivo juan, y nos mostraría la fecha de manera simultanea.
+
+
+Caracteres especiales
+
+La barra invertida [\] sirve para indicarle al shell que quite el caracter especial en la línea de ordenes  a los símbolos destinados para ello tales como ( ? * {}  []  () ! ~ $ # <> | & ' “ ' ; \ Espacio Nueva-Línea ).
+
+Las comillas simples [' ' ]se pueden utilizar para anular el significado de algunos caracteres especiales, preservan el significado literal de todos los caracteres que encierran. No se puede incluir una comilla simple entre comillas simples, ni siquiera precedida por un [\]
+
+Las comillas [“ ”] sirven para que interprete literalmente la información que hay dentro de ellas, especialmente texto, hay que tener en cuanta que a su ves mantienen el significado especial de como [$],  ['] y de  [\],  si precede a un carácter '$', ','”','\' o un indicador de nueva línea.
+
+[&&] es un “y” condicional, que si se cumple la primera condición entonces haga la que va después de este operador, pudiendo hacer una cadena de condicionales anidados, que se cumplan uno despues de cumplida la condición anteriores.
+
+[||] es un “or” condicional, que si no se cumple un condición se cumple la otra, pudiendo hacer una especie de switch, en la que se cumpla alguna de las condiciones en la cadena de “or” propuestos.
+
+El indicador [>] (en TC-Shell es [?]) permite saber que el shell está esperando la continuación de la orden. En la práctica esta característica se utiliza casi exclusivamentes en los programas shell. Ej:
+$ echo Esto es \ [Retorno]
+> un ejemplo
+Esto es un ejemplo
+
+SHELL
+
+El Shell es una interfaz orientada a línea. Existen otras formas de interactuar con el sistema operativo no orientados a línea, como son los sistemas de ventanas. El shell es también un lenguaje de programación que los usuarios pueden emplear para crear sus propias órdenes. Los programas escritos en este lenguaje se denominan programas shell.
+
+El shell nos permite editar ordenes del terminal con las teclas de flechas, accedemos a una orden anterior, para posteriormente editarla.
+
+También es posible completar las ordenes y archivos por medio del shell con la tecla tab.
+
+Variables del shell y del entorno
+
+Las variables le permiten personalizar algunos aspectos de su entorno de trabajo, como la localización de los programas, la forma del indicador de la línea de órdenes o el tipo de terminal desde el cual trabaja.
+
+echo $HOME : me muestra la ruta de mi home.
+echo $PATH : me muestra la ruta de todos los binarios que ejecutamos en nuestro sistema, cuando instalamos nuevos binarios para la administración de paquetes, si queremos incluir un nuevo binario para ejecutar en nuestra ruta path hacemos lo siguiente:
+
+vim .bachrc : esto nos lleva al archivo de configuración donde podemos configurar la variable path
+y estando ahí vamos a escribir      
+PATH=$PATH:/home/juan/archivo    , lo que significa que le estamos asignando a la ruta PATH un nuevo binario, en la ruta especifica donde este se encuentre,  y finalmente refrescamos con el comando bash, y si le damos nuevamente echo $PATH nos debe de aparecer el nuevo binario agregado a la ruta.
+
+Definición de variables en BASH
+
+Una vez definidas guardan un valor que el usuario puede modificar para variar el comportamiento del shell. Para fijar un valor se teclea el nombre de la variante seguido del signo '=' y el valor que desea asignarla.
+variable=valor
+
+HISTSIZE: es una variable que guarda el número máximo de órdenes que el shell almacenará en el historial.
+
+HISTFILE: variable que contiene el nombre del archivo que almacena el historial de órdenes.
+
+BASH: esta variable contiene el camino completo hasta el shell en ejecución.
+
+UID: variable que indica el identificador del usuario que lanzó shell.
+
+PAGER: variable para ver que comandos podrían ser usados para desplegar multiples paginas
+
+Variables del entorno: Cuando se ejecuta un programa el shell pone a su disposición una parte de las variables del shell definidas, que constituyen el entorno del programa. El programa puede utilizar esta información para personalizar su comportamiento.
+
+
+Variables en TC-Shell
+
+> set: sin parametros muestra una lista de las variables definidas.
+
+Para definir o alterar el valor de un avariable utilice set seguido del nombre de la variable, el signo
+'=' y el valor que desea asignar:
+
+> set texto = “hola mundo”
+
+Al contrario que BASH se puede dejar espacios a ambos lados del signo (=). En TC-Shell, al contrario que en BASH las variables del entorno se mantiene completamente separadas de las del cshell. Se gestionan mediante las órdenes setenv y unsetenv. La orden env o la orden setenv sin parámetros listan las variables del entorno:
+
+El siguiente ejemplo define la variable de entorno PAGER.
+> setenv PAGER /usr/bin/less
+
+Observe que no es necesario utilizar el signo '=' en la asignación. La orden unsetenv elimina una variable de entorno.
+
+La sustitución de variables por su valor en las líneas de órdenes se hace, al igual que en BASH, mediante el caracter $:
+> echo $PAGER
+/usr/bin/less
+
+En TC-Shell en lugar de la variable de entorno PATH se puede utilizar la variable de shell path para definir el camino de búsqueda de las órdenes. La variable path pertenece a un tipo especial de variables, llamadas variables de lista, cuyo valor es una lista elementos. Para hacer una asignación se indican los elementos de la lista entre paréntesis:
+
+> set path = (/bin /usr/bin /usr/local/bin)
+
+Definición de Alias
+
+Un alias es un nombre que el usuario puede dar a una orden o una lista de órdenes. Ej
+$ alias la='ls -a'
+para invocar la orden sólo bastaría en este caso con escribir 'la'
+
+Hay que poner mucho cuidado con los alias porque se pueden asignar ordenes que pueden borrar contenidos importantes que no se pueden recuperar, por este motivo es recomendable acompañarlos de la opción -i. Si en cualquier caso se pretende evitar una confirmación archivo por archivo. Puede forzar a que el alias sea ignorado anteponiendo el carácter '\' a su nombre. Unalias anula una definición de  alias. Con -a esta orden borrará todos los alias definidos.
+
+Control de tareas en ejecución
+
+Con la convinación de teclas CTRL+C cancela la ejecución de una orden, y con CTRL+Z suspende la ejecución de una orden. Utilice la orden fg para reanudar la ejecución del proceso en primer plano. La orden bg coloca la tarea en segundo plano. El signo '&' también podría haber lanzado la orden en segundo plano desde un primer momento, añadiendo el carácter '&' al final de la línea de órdenes.
+
+jobs: sirve para obtener información sobre el estado de los trabajos pendientes en cada momento.
+ 
+Si hay varios trabajos en ejecución o suspendidos, se utiliza el caracter '%' antes del número del trabajo que sale en el listado de jobs.
+
+Para interrumpir una tarea en segundo plano se utiliza la orden 'kill', que envía la señal de terminación al trabajo indicado. Ej:
+$ kill %3
+[3]+ Terminated      calcula_pi
+
+Otra forma de controlar los trabajos en ejecución es la orden ps. Sin argumentos muestra todos los procesos del sistema que pertenecen al usuario actual.
+ps, top, htop: son otras formas de adminsitrar los procesos en la términal.
+
+
+
+REDIRECCIONES Y TUBERÍAS. FILTROS
+
+Filtros: procesa la salida de una orden modificándola y generando una nueva salida. A ésta se puede aplicar otro filtro y así sucesivamente. Los filtros pueden utilizarse, por ejemplo, para buscar cadenas de texto o numerar las líneas de la salida de los programas.
+
+Operadores de redirección
+
+La salida estándar: Internamente cuando un programa quiera mostrar un resultado al usuario lo escribe en un archivo especial llamado salida estándar. Cuando el shell lanza una orden asocia a su salida estándar al terminal del usuario, gracias a lo cual éste puede visualizar el resultado de la instrucción. Mediante los operadores de redirección del shell se puede asociar la salida estándar de una orden a un archivo distinto del terminal.	
+Por ejemplo: la orden date muestra en la salida estándar la fecha y hora actuales. El operador '>' del shell permite desviar esta información a un archivo:
+
+$ date > fechas
+
+Observe que no ha habido ninguna salida en el terminal. Toda ella ha quedado almacenada en el archivo fechas.
+El operador '>>' también redirige la salida estándar pero en lugar de hacerlo sobre un archivo nuevo la añade al final de uno existente. Por ejemplo:
+
+$ date >> fechas
+
+La opción noclobber sirve para evitar la pérdida accidental de datos al no colocar '>>', sino una sóla'>', para activar ‘set -o noclobber’, para sobreescribir con noclobber activado escriba la opción ‘>|’ , y para desabilitar esta opción ‘set +o noclobber’.
+
+Redirección de la entrada estándar: Generalmente la entrada estándar está asociada al terminal del usuario, es decir, al teclado que éste utiliza. La orden sort, por ejemplo, lee un texto de la entrada estándar y ordena alfabéticamente sus líneas, mostrando el texto de la entrada estándar y ordena alfabéticamente sus líneas, mostrando el resultado en la salida estándar. Si ejecuta la orden sin especificar ninguna redirección el texto se leerá del teclado del terminal y se mostratá en la pantalla. Para finalizar la introducción del texto será necesario pulsar el carácter del final del archivo, CTRL+D:
+$ sort
+Pablo
+Juan
+Miguel
+Luis
+[CTRL+D]
+Juan
+Luis
+Miguel
+Pablo
+
+Si quiere ordenar el contenido de un archivo basta con que redirija la entrada estándar de la orden sort hacia él mediante el operador '<':
+$ sort < desordenado
+ Puede combinar la redirección de la entrada y la salida estándar para guardar la lista ordenada en un archivo nuevo:
+$ sort < desordenado > ordenado
+
+Redirección de la salida estándar de error: Los programas utilizan la salida estándar para mostrar al usuario los resultados de las tareas que han llevado a cabo. Por ejemplo ls envía a la salida estándar un listado de los archivos de un directorio. Cuando se comete un error, estos mensaje se envían al archivo salida estándar de error. Es análogo al de salida estándar. En BASH la redirección de la salida de error se hace mediante el operador '2>'. Ej:
+$ ls no_existe 2> errores
+Si se desea enviar a un archivo ya existente se usa '2>>'.
+
+Para redirigir la salida estándar y la salida error en un sólo archivo usa '2>&1', en TC-Shell >&.
+
+Tuberías: El operador barra vertical (|) del shell crea una tubería entre dos órdenes, enviando la salida estándar de la primera a la entrada estándar de la siguiente.
+
+La orden tee se utiliza para separar el flujo de datos de una tubería. tee  envía lo que recibe por la entrada estándar a la salida estándar, pero adicionalmente también desvía los datos a un archivo. En general se utiliza para almacenar los datos a algún punto intermedio de una tubería. Ej:
+$ cat alumnos profesores | tee usuarios.sinordenar | sort > usuarios ordenados.
+
+grep: se utiliza para extraer de un texto las líneas que contienen un patrón determinado. Para la especificación de los patrones se utilizan las llamadas expresiones regulares que permiten utilizar comodines y caracteres especiales para realizar búsquedas más complejas. Ejs:
+$ cat usuarios | grep Pablo
+Pablo Fernández García
+Pablo Aguilar Hernández
+Pablo Ruiz Casas
+María García de Pablo
+
+$ cat usuarios | grep 'Pablo Aguilar'
+
+$ grep 'Pablo' usuarios.viejos usuarios.nuevos
+usuarios.viejos: Pablo Fernández García
+usuarios.viejos: Pablo Aguilar Hernández
+usuarios.nuevos: Juan Pablo Sánchez
+$ grep -i [expresión] [archivo] : el parametro -i sirve para ignorar el case sensitive, o sea que ignora la diferencia entre mayusculas y minusculas.
+$ grep -c [expresión] [archivo] : el parametro -c sirve para contar el número de ocurrencias
+$ grep -v [expresión] [archivo]: el parametro -v sirve para ver lo que no coincide con la expresión
+$ grep -vi [expresión] [archivo] | less : juntamos dos parametros y agregamos   | less    al final, pero también podríamos llevarlo a un archivo con ».
+
+BÚSQUEDA DE ARCHIVOS
+
+Busqueda con: which
+
+Comando que sirve para ver la ruta de los binarios o ejecutables que tenemos disponibles
+
+Sintaxis: which binario_o_programa
+
+Linux dispone de tres órdenes que le ayudarán en sus búsquedas: la orden estándar de UNIX find, whereis y locate.
+
+Búsqueda según la expresión dada: find
+
+Sintaxis: find [camino…] [expresión]
+Ej:
+$ find /usr -name emacs
+
+La expresión -name distingue mayusculas de minúsculas, si no se quisiera esta discriminación podría usarse -iname.
+
+Otras opciones interesantes, que se describen con más detalle en la página del manual de find, son las siguientes:
+
+-group: Se buscan archivos que pertenezcan al grupo dado. $ find /var -group lp
+-type: Se emplea para limitar la búsqueda a los archivos de un tipo determinado (archivo convencional, directorio, enlace simbólico, etc). Ej: find ./ -type df -name Documents. En este ejemplo buscará tipos de directorios d, y de archivos f, que tengan el nombre Documents en el directorio actual.
+-size: tamaño del archivo o directorio que se busca. Ej: find ./ -size 20M
+-perm: especifica los permisos de acceso que deberán tener los archivos buscados.
+-amin y -atime indican el tiempo transcurrido desde el último acceso a cada archivo. Análogamente -cmin y -ctime se refieren al tiempo desde un cambio del estado del archivo, y -mmin y -mtime al tiempo desde una modificación de datos.
+-inum permite localizar las entradas de directorio asignadas a un cierto número-i. Recuerde que en UNIX es posible crear enlaces entre los archivos, o lo que es lo mismo, asignar varios nombres en los nombres para un archivo determinado.
+-links busca archivos con el número de enlaces duros indicado.
+
+Se pueden realizar convinaciones varias de las anteriores. Ej:
+$ find /usr -type d -name emacs
+
+Puede especificarse condiciones alternativas separándolas con la opción -o (OR lógico). También pueden negarse precediéndolas con el signo de admiración (!). Consulte la página de manual de find  si desea una simplificación detallada de estas posibilidades.
+
+Búsqueda de los archivos de un programa dado: whereis
+
+whereis se emplea para buscar en el sistema de ficheros el archivo ejecutable, el código fuente y las páginas de manual de la orden dada. Por ejemplo: $ whereis find.
+
+Búsqueda basándose en una base de datos: locate
+
+Al especificar una expresión mostrará todos aquellos archivos del sistema cuyo camino completo contenga la expresión dada. Ej:
+$ locate whereis
+
+COMPRESIÓN DE ARCHIVOS
+
+Las órdenes estándar de UNIX para compresión de archivos son pack y compress, y sus invesas unpack y uncompress. Linux no dispone de ninguna de ellas. En su lugar se emplean gzip y gunzip, que obtienen tasas de compresión mayores. Además gunzip puede descomprimir archivos comprimidos con pack o compress.  Para comprimir un archivo basta con indicar su nombre como argumento a gzip. Ej:
+gzip documento.txt
+
+Si todo va bien, gzip no mostrará ningún mensaje. El nombre del archivo comprimido será el del archivo original con el sufijo .gz, en este caso documento.txt.gz. No se almacena ninguna copia del fichero original.
+
+La descompresión se realiza mediante gunzip. El argumento debe ser el mobre del archovo que queremos descomprimir:
+$ gunzip documento.txt.gz
+
+En realidad gzip y gunzip son el mismo programa. Invocarlo con el nombre gunzip es idéntico a añadir la opción -a a la línea de órdenes de gzip. Ej:
+$ gzip -d documento.txt.gz
+
+Los archivos creados con pack o compress se caracterizan por las extensiones .z y .Z respectivame/.
+EMPAQUETADO DE ARCHIVOS: TAR
+
+Inicialmente tar fue creado para realizar copias de seguridad sobre unidades de cinta.
+
+Creación de archivos tar
+
+La crearción de un archivo tar se hace mediante las opciones -cf, seguidas del nombre del archivo tar y de los archivos que debe contener. Ej:
+$ tar -cf datos.tar proyecto.txt proyecto2.txt proyecto3.txt
+
+La opción -c indica que se trata de una poreración de creación. -f se utiliza para especificar el nombre del archivo tar que se desea manipular. Habitualmente se empelan nombres acabados en el sufijo .tar. La versión GNU de tar, incluida con Linux, emplea la salida estándar por defecto, mientras que en muchos sistemas se accede a la unidad de cinta, si existe. Tras el arguento de la opción -f se indican los ficheros que se desea añadir al archivo tar creado.
+
+Por defecto tar no emite ningún mensaje sobre el estado de la operación que está llevando a cabo. Puede añadir la opción -v(verbose) para obtener una salida detallada, que muestra el nombre de los archivos a medida que se procesan. Si crea un archivo tar con un nombre de un archivo existente, éste se perderá. Tar no preguntará ninguna confirmación antes de reemplazarlo.
+
+Para examinar el contenido de un archivo tar se utiliza la opción -t. Debe añadir además la opción -f para especificar el archivo.
+
+También se puede empaquetar directorios enteros utilizando tar.
+
+Extracción de ficheros de un archivo tar
+
+La extracción se realiza con la opción -x. De nuevo el archivo, tar se especifica mediante -f. Además es una buena idea añadir -v para obtener información sobre el progreso de la operación.
+
+Puede extraer tan sólo una parte de los ficheros contenido en el archivo tar indicando su nombre en la línea de órdenes.
+
+Si un archivo ya existe antes de extraerlo tar lo sobreescribirá sin pedir confirmación alguna. Si añade la opción -k a tar los archivos existentes no se eliminarán.
+
+Compresión de un archivo tar
+
+Debido a la naturaleza de los algoritmos empleados, se obtienen mejores tasas de compresión realizando primero la operación de empaquetado y a continuación la de compresión.
+
+Para realizar la extracción de ficheros de un archivo tar comprimido puede descomprimirlo primero, y seguidamente emplear tar. Existe otra solución que automatiza este proceso y además no modifica el archivo tar comprimido original. Se trata de emplear zcat para descomprimir el archivo tar a la salida estandar y,  mediante un filtro, invocar a tar para que tome los datos par la extracción de la entrada estándar. Ej:
+$ zcat datos.tar.gz | tar -xvf -
+
+Observe que se ha usado un guión (-) como argumento de la opción -f, para indicar así que el archivo tar se encuentra en la entrada estándar. En la versión de tar de Linux puede omitirse por completo la opción -f, ya que por defecto los datos se toman de la entrada estándar.
+Del mismo modo, puede utilizar las órdenes zless y zmore para visualizar un archivo comprimido.
+
+La oreden tar de GNU dispone de la opción -z para gestionar archivos comprimidos. Si la indica al crear un archivo, éste quedará comprimido con gzip. Si lo hace en una extracción los datos serán descomprimidos previamente con gunzip. Ej:
+$ tar -cvzf directorio_casa.tar.gz .
+Creará el archivo tar comprimido directorio_casa.tar.gz. Para extraer sus archivos podría utilizar:
+$ tar -xvzf directorio_casa.tar.gz
+
+Ejecución programada de tareas con AT
+
+UNIX dispone de un mecanismo para programar la ejecución de tares, ya sea de modo periódico o un asola vez a una hora fijada. La orden cron ejecuta un orden dada con la periodicidad que se especifique.  at, por otra parte, permite fijar la ejecución de una o varias órdenes para una fecha y hora determinadas.
+Los administradores de sistemas emplean el sistema cron para realizar muchas tareas cotidianas de mantenimiento, como eliminar archivos del directorio temporal, hacer copias de seguiridad de los datos, verificar el estado de los sistemas de ficheros, etc.
+
+La programación de tareas mediante at se suele utilizar para evitar las largas esperas que puede suponer la ejecución de ciertas órdenes en el terminal. Además permite que éstas dispongan de más recursos e incluso puedan ejecutarse más rápidamente. Por ejemplo, es muy común emplear at para realizar transferencias de archivos entre computadoras mediante FTP durante la noche por el bajo trafico en las redes.
+Para programar la ejecución de un trabajo basta con teclear at seguida de una especificación temporal, como por ejemplo la hora a la que se desea que se lleve a cabo el trabajo, a continuación at lee en la entrada estándar la lista de órdenes que componen el trabajo. Para terminar pulse CTRL+D. Puede especificarse también una fecha en dos posibles formatos. Si utiliza la barra de división (/) como separador deberá indicar el mes seguido del día y por último el año (mes/día/año).  Si emplea el punto (.) el día, mes y año (dia.mes.año). La hora debe especificarse siempre antes de la fecha. También puede indicar horas relativas al momento actual. Utilice para ello now + seguida de un número y la unidad apropiada: minutes, hours, days o weeks.
+
+Para consultar la lista de trabajos programados puede utilizar la orden atq. Si por alguna razón desea cancelar la ejecución de algún trabajo utilice la orden atrm seguida de su número de orden de identificación que aparece en la primera columna después de pulsar la orden atq. Ej:
+$ atrm 10
+
+Acceso a disquetes. Las utilidades mtools
+
+Es una utilidad para disquetes con formato Windows que ahorra el proceso de montar y desmontar disquetes que es bastante engorroso, mtools es un conjunto de herramientas para acceder a discos con un sistema de archivos de Windows.
+Una de la órdenes más utilizadas de mtools es mcopy. Ej:
+$ mcopy origen [origen…] destino
+
+Hay otras ordenes que se pueden consultar en el manual, entre ellas encontramos mdir, mcd, mdel, mformat, mmove, mrd, mren, mdeltree, minfo, mmd.
+
+REDES. INTERNET
+
+Comprobación del estado de un sistema en Internet
+La orden ping le permite determinar si un sistema está en funcionamiento y conectado a Internet. Se basa en el envío de pequeños paquetes de diagnóstico. Cuando el equipo remoto los recibe responde, lo que permite saber que tanto él como la conexión de red están en buen estado. Por cada paquete de diagnóstico recibido se envía otro paquete de respuesta. La sintaxis de ping es:
+ping dirección. Ej:
+$ ping sunsite.unc.edu
+trecerounte calcula la ruta, a través de los diferentes nodos de la red, que siguen los paquetes para llegar hasta un sistema remoto.
+
+
+El servicio de transferencia de archivos FTP
+
+Como su nombre indica (File Tranfer Protocol, protocolo de transferencia de archvos), este servicio permite la transferencia de archivos entre dos sistemas conectados a un ared TCP/IP. Si dispone de cuentas en varias computadoras con UNIX diferentes encontrará este servicio particularmente interesante, pues le permitirá compartir archivos entre ambas cuentas.
+La orden ftp permite hacer uso del protocolo FTP. Se trata de un programa interactivo que dispone de un conjunto de órdenes para realizar las transacciones deseadas. Existe también varias aplicaciones gráficas para transferencia de archivos mediante FTP, además de otras herramientas que utilizan protocolos diferentes, como las herramientas peer-to-peer.
+
+Establecimiento de la conexión
+
+Para invocar la orden ftp especifique como parámentro el nombre del sistema con el que desea realizar la transferencia:
+
+ftp nombre-del-sistema
+
+la orden user introduce su nombre de usuario y contraseña correctamente, mientras que open permite establecer conexión con el servidor.
+
+Órdenes más comunes de FTP
+
+Una vez que la conexión se ha establecido con éxito puede utilizar dir o ls para obtener un listado de los archivos disponibles en el sistema remoto.
+
+Puede cambiar el directorio de trabajo remoto con la orden cd, de funcionamiento similar a la orden cd del shell.
+
+La transferencia de archivos se hace mediante las órdenes get y put. get transmite un archivo desde el sistema remoto hacia el sistema local, mientras que put realiza la operación inversa. La copia se guarda en el directorio local actual, es decir, el directorio desde el que se lanzó la orden ftp. Utilice la orden lcd para cambiar el directorio local:
+ftp> lcd doc
+Local directory now /home/miguel/doc
+ftp>
+Ahora, las transferencias se realizarán desde y hacia el directorio local /home/miguel/doc.
+
+Antes de realizar una transferencia con get o put debe fijar el tipo de archivo que va a transmitir mediante las órdenes binary o ascii. La primera selecciona transmisión de archivos binarios mientras que la segunda escoge archivos de texto. Sólo los archivos de texto ASCII pueden ser enviados en modo texto. Los documentos de los procesadores de texto son también archivos binarios. En caso de duda escoja transferencia en modo binario.
+
+Terminal de red: TELNET
+
+Las ordenes telnet y rlogin emulan el comportamiento de uno de los terminales conectado directamente al sistema, mediante una conexión de red.
+El inicio de una sesión con telnet es sencillo. Basta con especificar el nombre del sistema con el que se quiere conectar
+
+telnet resuelve el nombre del sistema para averiguar la dirección IP y entonces intenta iniciar la conexión. Una vez establecida informa de ello y muestra cúal es el carácter de escape. En este caso se trata de 'ˆ]'. El carácter escape sirve para interrumpir la sesión e interactuar con el programa telnet. Al pulsar 'ˆ]' -es decir, CTRL+]- telnet muestra su indicador de línea de órdenes:
+faraday login: (CTRL+])→
+telnet>
+
+Si simplemente pulsa RETORNO la sesión continuará en el punto en que fue interrumpida. La orden ? Muestra una pantalla de ayuda con las órdenes disponibles. Las más importantes son quit, que finaliza el programa telnet, close, que cierra la conexión pero no termina la ejecución de telnet, y open que permite abrir una nueva conexión.
+
+Al establecer una conexión con telnet puede especificar un número de puerto para seleccionar el servicio al que dese acceder. Algunos sistemas permiten el uso de otros servicios además del inicio de una sesión UNIX, que es el escogido por defecto. El número de puerto se indica a continuación del nombre del sistema al lanzar la orden telnet:
+
+$ telnet faraday.tsc.uni-torvalds.lx 5000
+
+Los números de puerto se emplean para acceder a servicios no estándar.
+
+Acceso a sisttemas remotos
+
+Telnet surgió cuando se añadieron las órdenes para el acceso a redes en UNIX Sistema V. Anteriormente el sistema BSD había incorporado un paquete de comunicaciones para permitir el acceso a sistemas remotos a través de una red TCP/IP. En éste se incluían las órdenes rlogin, rsh, rwho, ruptime y rcp, mediante las cuales se pueden establecer una sesión UNIX, ejecutar una orden, obtener información sobre los usuarios y la carga, y copiar archivos en un sistema remoto, respectivamente.
+
+rlogin
+
+Es semejante a telnet, aunque algo más limitada. rlogin acepta como argumento la direción del sistema con el que se quiere establecer la conexión:
+
+$ rlogin faraday
+Password:
+
+Por defecto rlogin intenta iniciar una sesión con el mismo nombre de usuario que en el sistema local. Para completar la autenticación solicita al usuario que introduzca la contraseña. Si no quiere emplear el mismo nombre de usuario en el sistema remoto indíquelo mediante la opción -l:
+$ rlogin -l admin faraday
+Password:
+Si comete una equivocación al introducir la contraseña deberá teclear el nombre de usuario de nuevo:
+$ rlogin -l admin faraday
+Password:
+Login incorrect
+
+faraday login:
+
+rlogin no tiene una línea de órdenes propia, ni tiene la posibilidad de acceder           a otros servicios, al contrario de telnet.
+
+Autorización para acceso remoto
+
+Para poder utilizar algunas órdenes de acceso remoto como rsh o rcp necesita, en primer lugar, una cuenta en el sistema remoto, Además es necesario disponer de autorización para usarla remotamente. Ésta se consigue mediante el archivo .rhosts del directorio casa de la cuenta remota. En este archivo se listan qué usuarios pueden acceder y desde qué máquina pueden hacerlo.   
+
+La orden rlogin también se beneficia del archivo de autorización, ya que si el usuario que quiere establecer la conexión esta incluido en el archivo .rhost. Rlogin no pedirá contraseña e iniciará la sesión directamente.
+
+Ejecución de órdenes en un sistema remoto: rsh
+
+rsh lanza un shell en el sistema remoto para ejecutar la línea de órdenes que se le pasa como parámetro. El usuario debe estar autorizado en el archivo .rhost correspondiente. La sintaxis es la siguiente:
+rsh sistema ordenada
+
+rsh es útil para ejecutar órdenes cortas sin tener que conectarse al sistema remoto en una sesión UNIX. Por ejemplo, para obtener un listado de archivos en faraday podría emplear la siguiente orden:
+$ rsh faraday ls -l
+
+Si incluye algún carácter especial (comodines, redirecciones, filtros, etc.) en la orden éste será interpretado por el shell local. Por ejemplo, si quiere desviar la salida estándar a un archivo y utiliza la intrucción siguiente:
+$ rsh faraday ls -l '>' listado
+
+Ocurre lo mismo si trata de utilizar comodines o realizar un filtro en el sistema remoto:
+$ rsh faraday rm \*.c
+$rsh faraday cat indice.txt \| grep comienzo
+
+Copia de archivos remotos: rcp
+
+rcp se emplea para realizar copias de archivos entre varios sistemas. Puede utilizarse con cualquiera de las dos siguientes sintaxis:
+rcp sistema_origen:archivo_origen sistema_destino:archivo_destino
+rcp sist_origen1:arch_origen1 [sist_origen2:arch_origen2…] sis_destino:directorio_dest
+
+En la primera se hace una copia de un solo archivo en el sistema de origen al sistema de destino con el nombre indicado. La segunda permite copiar múltiples archivos en un directorio. Dado que internamente rcp utiliza la orden rsh para hacer la copia, se necesita tener autorización en el archivo .rhost de las cuentas remotas. Los archivos o directorios locales no necesitan ir acompañados del nombre del sistema. Ej:
+$ rcp faraday:listado.txt listado_faraday.txt
+
+Esta orden copia el archivo lostado.txt de la cuenta miguel en faraday al sistema local con el nombre listado_faraday.txt
+Al copiar varios archivos no es necesario que todos se encuentren en el mismo sistema:
+$ rcp faraday:nuevos.txt gauss:viejos.txt
+muy_viejos.txt lenz:almacen
+
+De hecho ni siquiera es necesario que ninguno de ellos sea local:
+$ rcp gauss:manual.ps lenz:documentos
+
+También se puede hacer una copia recursiva de los archivos de un directorio especificándolo como parámetro de origen y añadiendo la opción -r
+$ -r proyectos faraday:
+
+Al no indicar el nombre de un directorio en el sistema de destino la copia se hará en el directorio casa.   
+
+Por motivos de seguridad el superusuario sólo puede conectarse desde un terminal seguro, que es aquel cuyo dispositivo asociado aparece listado en el archivo /etc/securetty.  
